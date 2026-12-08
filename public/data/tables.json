@@ -1,5 +1,5 @@
 {
- "version": "v2026.11.26",
+ "version": "v2026.12.08",
  "layout": "canonical",
  "tables": {
   "obs": {
@@ -19,7 +19,7 @@
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=cce-lter_zoodb/7c16eb976de11e34a3decc2a/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=cce-lter_zooscan/d216a43abbde16577a8a58c9/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=cdfw_dungeness-crab/2e4f2a9986ec0f8ff280c190/data_0.parquet",
-    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=farallon_bird-mammal/099624957b9988db643bde66/data_0.parquet",
+    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=farallon_bird-mammal/d16a4b262946478cac844b48/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=sio_mesopelagic-fish/ad1a004f2c2213fc448e17f3/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=swfsc_cufes/4b99916ed6472b75d86b519a/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=swfsc_ichthyo/3d64130eda2fde5a55e731b8/data_0.parquet"
@@ -27,11 +27,11 @@
    "hive": true,
    "canonical": true,
    "partition_by": "dataset_key",
-   "single_file": "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/42911060ddcda3ce2fb93fc7/obs.parquet"
+   "single_file": "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/074c82b3b649edd9326b418a/obs.parquet"
   },
   "taxon": {
    "urls": [
-    "https://storage.googleapis.com/calcofi-db/ducklake/tables/taxon/e1b540586b26746aba3c0a4c/taxon.parquet"
+    "https://storage.googleapis.com/calcofi-db/ducklake/tables/taxon/496f8538338f04946d36408b/taxon.parquet"
    ],
    "hive": false,
    "canonical": true,

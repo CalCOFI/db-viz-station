@@ -3126,3 +3126,9 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
    (Betty, 2026-12-09) */
 :root[data-theme="light"] .inventory-subitem-meta,
 :root[data-theme="light"] .inventory-family-method { color: #647080; font-weight: 400; }
+/* the hover box reaches left to match its right margin, text stays put
+   (Betty, 2026-12-09); 22px = the list's 30px left padding less its 8px right */
+.inventory-sublist .inventory-subitem:hover { box-shadow: -22px 0 0 rgba(var(--accent-rgb), 0.08); }
+:root[data-theme="light"] .inventory-row-open + .inventory-sublist .inventory-subitem:hover { box-shadow: -22px 0 0 #e3ecf5; }
+.inventory-sublist .inventory-sublinks .inventory-subitem:hover,
+:root[data-theme="light"] .inventory-row-open + .inventory-sublist .inventory-sublinks .inventory-subitem:hover { box-shadow: none; }

@@ -1,5 +1,5 @@
 
-// ---- theme (brand/v2/theme.js sets <html data-theme>; light is the default since brand v2) ----
+// ---- theme (brand/v2/theme.js sets <html data-theme>; dark is this app's default, see index.html) ----
 const ccThemeNow = () =>
   (window.ccTheme ? ccTheme.get() : document.documentElement.dataset.theme) === 'light' ? 'light' : 'dark';
 // a css custom property as currently themed — read at use, never cached
@@ -19,7 +19,7 @@ const basemap = L.maplibreGL({
   style: basemapUrl(ccThemeNow()), interactive: false,
   attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · © <a href="https://carto.com/attributions">CARTO</a>' });
 // maxZoom on the map: the raster layer it replaced carried 19, a GL layer carries none
-const map = L.map('map', { center: [32.8, -120.2], zoom: 6, maxZoom: 19, worldCopyJump: true })
+const map = L.map('map', { center: [32.8, -120.2], zoom: 6, zoomSnap: 0.5, maxZoom: 19, worldCopyJump: true })
   .addLayer(basemap);
 document.addEventListener('cc:theme', e => {
   basemap.getMaplibreMap().setStyle(basemapUrl(e.detail.theme));
@@ -1193,6 +1193,10 @@ loadDataVersion().then(() => Promise.all([
   if (HIDE_PHYTO_SPECIES) loadVenrick().catch(e => console.warn(e.message));   // species codes, for search
   buildCategories();
   renderInventoryPanel();
+  // open framed on the core 75-station grid, not centred on a fixed point
+  // (Betty, 2026-12-09)
+  const core = STATIONS.filter(s => s.pattern === 'standard').map(s => [s.lat, s.lon]);
+  if (core.length) map.fitBounds(core, { padding: [24, 24] });
   applyDatasetFromUrl();
   // Deferred, non-blocking (see below). The first-visit auto-tour waits on it
   // rather than firing immediately: its Depth Profiles step needs a station

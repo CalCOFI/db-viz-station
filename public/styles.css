@@ -2852,7 +2852,7 @@ a.spinfo-open-btn:hover { background: var(--text); }
    white column.
    Light theme only; dark keeps its full-bleed layout. */
 :root[data-theme="light"] {
-  --card-shadow: 0 1px 3px rgba(23, 40, 60, 0.14), 0 2px 8px rgba(23, 40, 60, 0.06);
+  --card-shadow: 0 2px 4px rgba(23, 40, 60, 0.16), 0 6px 18px rgba(23, 40, 60, 0.16);
 }
 :root[data-theme="light"] .cc-header { background: var(--deep); border-bottom: 1px solid var(--border); }
 :root[data-theme="light"] .search-bar { background: var(--deep); border-bottom: none; padding: 10px 12px 8px; }
@@ -2991,7 +2991,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 :root[data-theme="light"] {
   --muted: #39434f;        /* was #4b5560 */
   --muted-2: #444f5c;      /* was #5a6675 */
-  --deep: #e2e4e8;         /* page ground, neutral: #dfe6ee read too blue, near-white too faint (2026-12-09) */
+  --deep: #f3f1ec;         /* page ground, a warm off-white; the card shadows carry the contrast (2026-12-09) */
   --border: #bcc7d3;       /* was #cfd8e2 */
   --rule: #a9b6c4;         /* was #b8c4d0 */
   --card-border: rgba(150, 164, 182, 0.9);
@@ -3001,7 +3001,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 :root[data-theme="light"] .search-input::placeholder { color: #57626f; }
 /* category list */
 :root[data-theme="light"] .inventory-subtitle { color: #2c3642; }
-:root[data-theme="light"] .inventory-view-tabs { background: #d9dce1; }
+:root[data-theme="light"] .inventory-view-tabs { background: #e8e5de; }
 :root[data-theme="light"] .inventory-view-tab { color: #26303b; }
 :root[data-theme="light"] .inventory-label, :root[data-theme="light"] .inventory-subitem-name { color: #0b1a30; }
 :root[data-theme="light"] .inventory-row { border-bottom-color: #c3cdd8; }
@@ -3026,7 +3026,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
    home category list stays white ("category list not need to be grey-blue").
    #panel-empty is shown and hidden by an inline display style. */
 :root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]),
-:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]) > .panel { background: #e9ebee; }
+:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]) > .panel { background: #f6f4f0; }
 /* dark-on-light reads thinner than light-on-dark: small body text one step heavier */
 :root[data-theme="light"] .vd-desc, :root[data-theme="light"] .vd-hint, :root[data-theme="light"] .vd-src-desc,
 :root[data-theme="light"] .vd-num-label, :root[data-theme="light"] .spinfo-note-years,
@@ -3121,7 +3121,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 .phyto-popup-codes { font-variant-numeric: tabular-nums; }
 .dd-note { padding: 2px 14px 8px 30px; font-size: 12px; color: var(--muted); }
 
-:root[data-theme="light"] .map-wrapper { margin: 0 12px 12px; border-radius: 10px; overflow: hidden; }
+:root[data-theme="light"] .map-wrapper { margin: 0 12px 12px; border-radius: 10px; overflow: hidden; box-shadow: var(--card-shadow); }
 /* the line under a name in a category list sits back, so the names read first
    (Betty, 2026-12-09) */
 :root[data-theme="light"] .inventory-subitem-meta,

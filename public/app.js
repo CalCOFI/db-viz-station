@@ -23,7 +23,7 @@ const map = L.map('map', { center: [32.8, -120.2], zoom: 6, zoomSnap: 0.5, maxZo
   .addLayer(basemap);
 document.addEventListener('cc:theme', e => {
   basemap.getMaplibreMap().setStyle(basemapUrl(e.detail.theme));
-  // light mode frames the map as a card (styles.css), so its box changes size
+  // the two themes lay out the bars above the map differently, so its box changes size
   map.invalidateSize();
   // the selected-station ring is drawn in --text, which just changed
   applyStyles();

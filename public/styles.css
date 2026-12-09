@@ -2847,8 +2847,8 @@ a.spinfo-open-btn:hover { background: var(--text); }
 /* Hexagon Explorer layout (Betty, 2026-09-28: "use the grayish color of the hex
    white mode and the drop shadow"): a blue-grey page (--deep) with each working
    area as a white card — rounded, hairline border, soft shadow — instead of
-   white bars separated by rules. The map is framed as a card too, so the grey
-   ground shows around it; the side panel stays a full-height white column.
+   white bars separated by rules. The map is not framed: it runs edge to edge as
+   in dark (Betty, 2026-12-09). The side panel stays a full-height white column.
    Light theme only; dark keeps its full-bleed layout. */
 :root[data-theme="light"] {
   --card-shadow: 0 1px 3px rgba(23, 40, 60, 0.14), 0 2px 8px rgba(23, 40, 60, 0.06);
@@ -2864,10 +2864,6 @@ a.spinfo-open-btn:hover { background: var(--text); }
 }
 :root[data-theme="light"] .search-banner { padding: 8px 14px; }
 :root[data-theme="light"] .year-slider { padding: 8px 14px; }
-:root[data-theme="light"] .map-wrapper {
-  margin: 0 16px 16px; border: 1px solid var(--card-border); border-radius: 10px;
-  overflow: hidden; box-shadow: var(--card-shadow);
-}
 /* the side panel stays full-height and flush right, not a floating card
    (Betty, 2026-09-28: the card "shrunk" it) */
 :root[data-theme="light"] #side-panel { box-shadow: -2px 0 8px rgba(23, 40, 60, 0.06); }
@@ -3001,7 +2997,6 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 }
 :root[data-theme="light"] #side-panel { border-left: 1px solid var(--rule); box-shadow: -3px 0 10px rgba(23, 40, 60, 0.07); }
 :root[data-theme="light"] .year-slider, :root[data-theme="light"] .search-input { box-shadow: 0 1px 3px rgba(23, 40, 60, 0.10); }
-:root[data-theme="light"] .map-wrapper, :root[data-theme="light"] #map { box-shadow: 0 1px 4px rgba(23, 40, 60, 0.12); }
 :root[data-theme="light"] .search-input::placeholder { color: #57626f; }
 /* category list */
 :root[data-theme="light"] .inventory-subtitle { color: #2c3642; }

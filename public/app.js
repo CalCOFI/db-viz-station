@@ -5143,7 +5143,7 @@ function showRegionPanel(r) {
   // category list (Betty, 2026-09-28)
   if (v) showBackToVariable(v); else showBackToCategories();
   document.getElementById('panel-station-id').innerHTML = `<div class="vd-title">${r.region_key} region</div>`;
-  // prose, not coordinates: Inter, not the Space Mono a station's lat/lon gets
+  // prose, not coordinates: the text font, not the Space Mono a station's lat/lon gets
   document.getElementById('panel-coords').innerHTML = `<span class="panel-coords-text">${regionDesc(r)}</span>`;
   document.getElementById('panel-depth-summary').innerHTML = '';
   // in the order the source lists them (regions.json station_codes)

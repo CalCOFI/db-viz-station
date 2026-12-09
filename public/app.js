@@ -2969,7 +2969,8 @@ function buildCategories() {
       ? (CAST_SIDE_BOTTLE_FIELDS.has(v.name) ? 'calcofi_bottle_cast' : 'calcofi_bottle_hydro')
       : v.dataset_key;
     DATASET_VAR_COUNTS[countKey] = (DATASET_VAR_COUNTS[countKey] || 0) + 1;
-    const c = categoryOf(v); if (c === 'Other') return;
+    // the "All taxa" row is not listed under a category, so it is not counted there
+    const c = categoryOf(v); if (c === 'Other' || isAllTaxaVar(v)) return;
     CAT_COUNTS[c] = (CAT_COUNTS[c] || 0) + 1;
   });
 }

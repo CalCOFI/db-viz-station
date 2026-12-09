@@ -2994,7 +2994,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 :root[data-theme="light"] {
   --muted: #39434f;        /* was #4b5560 */
   --muted-2: #444f5c;      /* was #5a6675 */
-  --deep: #f5f6f7;         /* page ground; #dfe6ee read too blue (2026-12-09) */
+  --deep: #e2e4e8;         /* page ground, neutral: #dfe6ee read too blue, near-white too faint (2026-12-09) */
   --border: #bcc7d3;       /* was #cfd8e2 */
   --rule: #a9b6c4;         /* was #b8c4d0 */
   --card-border: rgba(150, 164, 182, 0.9);
@@ -3005,7 +3005,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 :root[data-theme="light"] .search-input::placeholder { color: #57626f; }
 /* category list */
 :root[data-theme="light"] .inventory-subtitle { color: #2c3642; }
-:root[data-theme="light"] .inventory-view-tabs { background: #e8eaed; }
+:root[data-theme="light"] .inventory-view-tabs { background: #d9dce1; }
 :root[data-theme="light"] .inventory-view-tab { color: #26303b; }
 :root[data-theme="light"] .inventory-label, :root[data-theme="light"] .inventory-subitem-name { color: #0b1a30; }
 :root[data-theme="light"] .inventory-row { border-bottom-color: #c3cdd8; }
@@ -3030,7 +3030,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
    home category list stays white ("category list not need to be grey-blue").
    #panel-empty is shown and hidden by an inline display style. */
 :root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]),
-:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]) > .panel { background: #f5f6f7; }
+:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]) > .panel { background: #e9ebee; }
 /* dark-on-light reads thinner than light-on-dark: small body text one step heavier */
 :root[data-theme="light"] .vd-desc, :root[data-theme="light"] .vd-hint, :root[data-theme="light"] .vd-src-desc,
 :root[data-theme="light"] .vd-num-label, :root[data-theme="light"] .spinfo-note-years,

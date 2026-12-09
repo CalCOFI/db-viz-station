@@ -1193,14 +1193,14 @@ loadDataVersion().then(() => Promise.all([
   if (HIDE_PHYTO_SPECIES) loadVenrick().catch(e => console.warn(e.message));   // species codes, for search
   buildCategories();
   renderInventoryPanel();
-  // open framed on the core 75-station grid, not centred on a fixed point
-  // (Betty, 2026-12-09)
+  // zoom comes from the size of the core 75-station grid; the centre is the view
+  // Betty picked, a little north-west of the grid's middle (2026-12-09)
   const core = STATIONS.filter(s => s.pattern === 'standard').map(s => [s.lat, s.lon]);
   // one level wider than a tight fit, so the coast around the grid shows
   // (Betty, 2026-12-09: "zoomed out 2 scrolls")
   if (core.length) {
     const box = L.latLngBounds(core);
-    map.setView(box.getCenter(), map.getBoundsZoom(box, false, L.point(48, 48)) - 1);
+    map.setView([34.2, -121.8], map.getBoundsZoom(box, false, L.point(48, 48)) - 1);
   }
   applyDatasetFromUrl();
   // Deferred, non-blocking (see below). The first-visit auto-tour waits on it

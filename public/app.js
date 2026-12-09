@@ -780,6 +780,7 @@ function buildCanonicalVars() {
   const taxonDatasets = new Set(VARS.filter(v => v.variable_type === 'taxon').map(v => v.dataset_key));
   VARS.forEach(v => {
     if (REMOVE_VARS.has(v.variable_id)) return;
+    if (HIDE_PHYTO_SPECIES && v.dataset_key === PHYTO_DK && v.variable_type === 'taxon') return;
     // The aggregate family row is superseded by the 37 real species the release
     // now publishes (see the retired stand-in above), so it is always hidden —
     // it is no longer conditional on a stand-in having loaded.
@@ -1147,6 +1148,7 @@ loadDataVersion().then(() => Promise.all([
     });
   });
   indexRegionStations();
+  VARS.forEach(v => { if (v.dataset_key === PHYTO_DK && v.units === 'cells/L') v.units = PHYTO_UNITS; });
   VARS = VARS.concat(regionGroupVars());
   // before anything renders — dsMeta()/officialNameFor()/datasetUrlFor() all read it
   (dsMetaRows || []).forEach(r => { DATASETS_META[r.dataset_key] = r; });
@@ -1188,6 +1190,7 @@ loadDataVersion().then(() => Promise.all([
   map.on('mousemove', moveLasso);
   map.on('mouseup', endLasso);
   buildCanonicalVars();
+  if (HIDE_PHYTO_SPECIES) loadVenrick().catch(e => console.warn(e.message));   // species codes, for search
   buildCategories();
   renderInventoryPanel();
   applyDatasetFromUrl();
@@ -1377,7 +1380,7 @@ function regionsInRange(regionSet, yearsByRegion) {
 // functional-group total by its group (see regionGroupVars), else null for a
 // dataset-level measurement, which falls through to whole-dataset coverage.
 function regionKeyFor(v) {
-  if (!v) return null;
+  if (!v || isPhytoCommunityVar(v)) return null;
   if (v.variable_type === 'taxon_group') return v.dataset_key + '::group:' + v.taxon_group;
   const id = taxonCovId(v);
   return id ? v.dataset_key + '::' + id : null;
@@ -1551,6 +1554,140 @@ function indexRegionStations() {
 // and they are offered here as browsable variables of their own, listed first
 // in the dataset. Synthesized from regions.json, so they exist only where it
 // carries `groups`.
+// ---- phytoplankton (E. Venrick) ----------------------------------------------
+// The provider's guidance: samples are pooled over four regions before counting,
+// and only the whole community should be read, not one species' abundance. So the
+// dataset leads with one "Phytoplankton" entry, and it and the group totals get a
+// panel with no numbers: what it is, the four regions, the three metadata tables
+// and a link to the source.
+const PHYTO_DK = 'calcofi_phytoplankton';
+const PHYTO_UNITS = 'cells/100 mL';
+const PHYTO_UNITS_WORDS = 'cells per 100 mL';
+const PHYTO_COMMUNITY = 'community';
+const PHYTO_DATAZOO = 'https://oceaninformatics.ucsd.edu/datazoo/catalogs/ccelter/datasets/254';
+// true = no page of its own for a single species: they leave the lists, and a
+// search for one answers with the community entry. Off until the provider agrees.
+const HIDE_PHYTO_SPECIES = true;
+const isPhytoCommunityVar = v => !!v && v.dataset_key === PHYTO_DK
+  && v.variable_type === 'taxon_group' && v.taxon_group === PHYTO_COMMUNITY;
+const isPhytoSummaryVar = v => !!v && v.dataset_key === PHYTO_DK && v.variable_type === 'taxon_group';
+function phytoCommunityVar() {
+  return {
+    variable_id: `${PHYTO_DK}::group:${PHYTO_COMMUNITY}`, dataset_key: PHYTO_DK, realm: 'bio',
+    variable_type: 'taxon_group', name: 'Phytoplankton Composition', display_name: 'Phytoplankton Composition', units: PHYTO_UNITS,
+    description: 'Species composition of phytoplankton in the California Current, 1996–2022, from microscope counts by E. Venrick.',
+    aphia_id: null, rank: null, common_name: null, taxon_group: PHYTO_COMMUNITY,
+    source_order: -6,   // ahead of the group totals (-5 … -1)
+  };
+}
+// The provider's three tables (regions, species codes, references), copied from
+// the definitions workbook into ref/venrick.json. Fetched once, when first needed.
+let venrickPromise = null, VENRICK = null;
+function loadVenrick() {
+  return venrickPromise ||= fetch('ref/venrick.json')
+    .then(r => { if (!r.ok) throw new Error(`ref/venrick.json: ${r.status}`); return r.json(); })
+    .then(j => (VENRICK = j))
+    .catch(e => { venrickPromise = null; throw e; });
+}
+const escapeText = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PHYTO_META_TABS = [
+  { label: 'Regions', rows: 'regions', head: ['Abbreviation', 'Explanation', 'CalCOFI Grid Stations'] },
+  { label: 'Species Codes', rows: 'species', head: ['Code', 'Taxa', 'Species', 'Reference', 'Notes'] },
+  { label: 'Species Code References', rows: 'refs', head: ['Abbreviation', 'Reference'] },
+];
+function showPhytoMetadata(tab) {
+  const i = tab || 0, t = PHYTO_META_TABS[i];
+  const body = document.getElementById('modal-body');
+  const tabs = `<div class="phyto-meta-tabs">${PHYTO_META_TABS.map((x, k) =>
+    `<button type="button" class="phyto-meta-tab${k === i ? ' on' : ''}" aria-pressed="${k === i}" onclick="showPhytoMetadata(${k})">${x.label}</button>`).join('')}</div>`;
+  document.getElementById('modal-title').textContent = 'Phytoplankton metadata';
+  document.getElementById('modal-footer').style.display = 'none';
+  document.getElementById('modal').classList.add('modal-large');
+  document.getElementById('modal-backdrop').classList.add('open');
+  body.innerHTML = tabs + '<div class="cov-empty">Loading…</div>';
+  loadVenrick().then(j => {
+    body.innerHTML = `${tabs}<table class="phyto-meta-table">
+      <thead><tr>${t.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${j[t.rows].map(row => `<tr>${row.map(c => `<td>${escapeText(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <p class="phyto-meta-source">Source: ${escapeText(j.source)}.</p>`;
+    body.scrollTop = 0;
+  }).catch(e => {
+    console.error(e);
+    body.innerHTML = tabs + `<div class="cov-empty">The tables could not be loaded. They are also at the <a href="${PHYTO_DATAZOO}" target="_blank" rel="noopener">source ↗</a>.</div>`;
+  });
+}
+// a region picked on the community / group views: outlined, with its stations in
+// a popup on the map. Picking it again lets it go.
+let PHYTO_POPUP = null;
+function closePhytoPopup() {
+  const p = PHYTO_POPUP; PHYTO_POPUP = null;
+  if (p) map.closePopup(p);
+}
+function togglePhytoRegion(key, latlng) {
+  const r = REGION_BY_KEY[key], v = selectedVar;
+  if (!r || !v) return;
+  const off = SELECTED_REGION === key;
+  closePhytoPopup();
+  SELECTED_REGION = off ? null : key;
+  applyStyles();
+  markPhytoRows();
+  if (off) return;
+  const layer = REGION_LAYERS[key];
+  const at = latlng || (layer && layer.getBounds().getCenter());
+  if (!at) return;
+  const popup = L.popup({ className: 'phyto-popup', autoPan: true, closeOnClick: false })
+    .setLatLng(at)
+    .setContent(`<b>${escapeText(regionDesc(r))} (${r.region_key})</b><br>${r.n_stations} CalCOFI stations pooled<br>`
+      + `<span class="phyto-popup-codes">${escapeText(r.station_codes || '')}</span>`);
+  popup.on('remove', () => {          // closed with its ✕
+    if (PHYTO_POPUP !== popup) return;
+    PHYTO_POPUP = null; SELECTED_REGION = null; applyStyles(); markPhytoRows();
+  });
+  PHYTO_POPUP = popup;
+  popup.openOn(map);
+}
+function markPhytoRows() {
+  document.querySelectorAll('.phyto-region').forEach(el => {
+    const on = el.dataset.region === SELECTED_REGION;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', String(on));
+  });
+}
+function showPhytoPanel(v) {
+  document.getElementById('panel-station-id').innerHTML = `<div class="vd-title">${displayLabel(v)}</div>`;
+  document.getElementById('panel-coords').textContent = `Pooled across stations into ${REGIONS.length || 4} regions`;
+  document.getElementById('panel-depth-summary').innerHTML = '';
+  const description = isPhytoCommunityVar(v) ? v.description
+    : `${displayLabel(v)} for each cruise and region, 1996–2022, from microscope counts by E. Venrick.`;
+  const rows = orderedRegions().map(r => `<button type="button" class="phyto-region" data-region="${r.region_key}" aria-pressed="false">
+      <b>${r.region_key}</b><span>${escapeText(regionDesc(r))}</span><small>${r.n_stations} stations</small></button>`).join('');
+  document.getElementById('panel-content').innerHTML = `
+    <div class="panel-info-block vd">
+      <p class="vd-desc">${description}</p>
+      <p class="vd-hint">Units: ${PHYTO_UNITS_WORDS} · <a href="#" class="phyto-meta-link">Metadata</a></p>
+      <div class="phyto-regions">${rows}</div>
+      ${datasetSourceBoxHtml(v)}
+    </div>`;
+  const content = document.getElementById('panel-content');
+  content.querySelector('.phyto-meta-link').addEventListener('click', e => { e.preventDefault(); showPhytoMetadata(0); });
+  content.querySelectorAll('.phyto-region').forEach(el =>
+    el.addEventListener('click', () => togglePhytoRegion(el.dataset.region)));
+  markPhytoRows();
+}
+// with HIDE_PHYTO_SPECIES on: the species name or code a search matched, so the
+// community entry can say where it is
+function phytoSpeciesHit(q) {
+  const text = (q || '').trim().toLowerCase();
+  if (!HIDE_PHYTO_SPECIES || !text) return null;
+  const byName = VARS.find(v => v.dataset_key === PHYTO_DK && v.variable_type === 'taxon' && varMatch(v, q));
+  if (byName) return resolvedPlainLabel(byName);
+  const byGroup = text.length > 2 && Object.values(GROUP_TOTAL_LABEL).find(l => l.toLowerCase().includes(text));
+  if (byGroup) return byGroup.replace(/^Total (.)/, (_, c) => c.toUpperCase());
+  const byCode = VENRICK && VENRICK.species.find(row => String(row[0]) === text);
+  return byCode ? byCode[2] : null;
+}
+
 // The source's SUM rows, in plain words. Five, not the source's seven: the release
 // keys the "indistinguished" diatoms of both halves to one class (and the same
 // for dinoflagellates) and obs carries no provider code, so a centric vs
@@ -1572,15 +1709,19 @@ const GROUP_TOTAL_ORDER = ['diatom', 'dinoflagellate', 'coccolithophore', 'silic
 function regionGroupVars() {
   const out = [];
   Object.entries(REGION_GROUPS).forEach(([dk, groups]) => [...groups].forEach(g => {
+    // phytoplankton is one composition entry only: no group totals
+    if (HIDE_PHYTO_SPECIES && dk === PHYTO_DK) return;
     const i = GROUP_TOTAL_ORDER.indexOf(g);
     out.push({
       variable_id: `${dk}::group:${g}`, dataset_key: dk, realm: 'bio', variable_type: 'taxon_group',
-      name: g, display_name: GROUP_TOTAL_LABEL[g] || `Total ${g}`, units: 'cells/L',
+      name: g, display_name: GROUP_TOTAL_LABEL[g] || `Total ${g}`,
+      units: dk === PHYTO_DK ? PHYTO_UNITS : 'cells/L',
       description: GROUP_TOTAL_DESC[g] || `Every ${g} taxon counted, summed per sample`,
       aphia_id: null, rank: null, common_name: null, taxon_group: g,
       source_order: i === -1 ? -1 : i - GROUP_TOTAL_ORDER.length,   // ahead of every taxon
     });
   }));
+  if (REGION_GROUPS[PHYTO_DK]) out.push(phytoCommunityVar());
   return out;
 }
 // One leading "All taxa" row per station-resolved dataset that has taxa: the
@@ -1635,7 +1776,8 @@ function renderRegions() {
       `${r.region_key} — ${regionDesc(r)}<br>${r.n_stations} pooled stations · ` +
       `${(r.area_km2 || 0).toLocaleString()} km²`,
       { direction: 'top', sticky: true });
-    layer.on('click', () => showRegionPanel(r));
+    layer.on('click', e => isPhytoSummaryVar(selectedVar)
+      ? togglePhytoRegion(r.region_key, e.latlng) : showRegionPanel(r));
     REGION_LAYERS[r.region_key] = layer;
     REGION_CASING[r.region_key] = L.geoJSON(r.geometry, {
       pane: 'regionCasing', interactive: false, style: { fill: false, weight: 0 } });
@@ -1668,6 +1810,7 @@ function applyStyles() {
   // people to get lost"). CSS: #map.pooled-mode path.station-mk.
   map.getContainer().classList.toggle('pooled-mode', !!(pooledSelection && REGIONS.length));
   if (!pooledSelection) SELECTED_REGION = null;
+  if (!isPhytoSummaryVar(selectedVar)) closePhytoPopup();
   // Light theme draws the regions ABOVE the station markers (Betty, 2026-09-28:
   // "hard to even tell what is on top or what is the focus"): while a pooled item
   // is selected the stations carry none of its data and take no clicks, so the
@@ -3409,19 +3552,20 @@ function zooplanktonGroup(v) {
 // every data sheet (Pooh's review via Erin, 2026-09-28: "keep them in the
 // original order", not A-Z). The group totals ("Total diatoms") lead.
 function phytoplanktonGroup(v) {
+  if (isPhytoCommunityVar(v)) return 'Community';
   if (v.variable_type === 'taxon_group') return 'Group totals';
   const g = v.taxon_group && TAXON_GROUP_NAMES[v.taxon_group];
   return g ? g[1] : 'Phytoplankton';
 }
 const LOOSE_GROUPERS = {
   'Phytoplankton': {
-    order: ['Group totals', 'Centric diatoms', 'Pennate diatoms', 'Unidentified diatoms',
+    order: ['Community', 'Group totals', 'Centric diatoms', 'Pennate diatoms', 'Unidentified diatoms',
       'Thecate dinoflagellates', 'Athecate dinoflagellates', 'Unidentified dinoflagellates',
       'Coccolithophores', 'Silicoflagellates', 'Miscellaneous taxa', 'Phytoplankton'],
     group: phytoplanktonGroup,
     // ~300 taxa: each section stays folded until its header is clicked; the
     // totals stay open as the summary (2026-09-28)
-    foldable: true, openByDefault: ['Group totals'] },
+    foldable: true, openByDefault: ['Group totals'], headerless: 'Community' },
   'Seabirds & Marine Mammals': { order: ['Seabirds', 'Marine Mammals', 'Sea Turtles'], group: birdMammalGroup },
   'Fish Eggs & Larvae': {
     order: ['CUFES (Underway Egg Counts)', 'Ichthyoplankton (Fish Eggs & Larvae)'],
@@ -3623,6 +3767,7 @@ function renderVarList(groupKey, vars) {
         const defaultLetter = hasNav ? (ALPHABET.find(l => items.some(v => letterOf(v) === l)) || null) : null;
         const nav = jumpNav(listId, items, defaultLetter);
         const rows = items.map(v => looseRow(v, hasNav && letterOf(v) !== defaultLetter)).join('');
+        if (g === grouper.headerless) return `<div id="${listId}">${rows}</div>`;
         if (grouper.foldable) {
           const open = (grouper.openByDefault || []).includes(g);
           return `<button type="button" class="inventory-subcategory-header inventory-fold" aria-expanded="${open}"
@@ -4652,7 +4797,10 @@ function ddItem(v, nested) {
 function renderDropdown(q) {
   // empty query (just clicked into the search bar) -> show everything,
   // grouped by category, instead of closing the dropdown
-  const hits = q ? CANON_VARS.filter(v => varMatch(v, q)) : CANON_VARS;
+  const hits = q ? CANON_VARS.filter(v => varMatch(v, q)) : CANON_VARS.slice();
+  const hiddenHit = phytoSpeciesHit(q);
+  const community = hiddenHit && CANON_VARS.find(isPhytoCommunityVar);
+  if (community && !hits.includes(community)) hits.push(community);
   if (!hits.length) {
     dropdown.innerHTML = `<div class="dd-empty">no variables match “${q}”</div>`;
   } else {
@@ -4665,6 +4813,7 @@ function renderDropdown(q) {
       'Salinity (Predicted)', 'Oxygen Sensor Temperature', 'Sea Surface Temperature', 'Sea Surface Salinity',
       'Atmospheric Pressure (SLC)', 'Sea Surface Conductivity', 'Bottom Depth']);
     const ddSortKey = (v, groupKey) => {
+      if (isPhytoSummaryVar(v)) return [-1, '', v.source_order];
       const fm = familyMemberFor(v);
       if (fm && DEPRIORITIZED_LABELS.has(fm.member.label)) return [3, '', 0, sortNameFor(v)];
       const priority = CATEGORY_ITEM_ORDER[groupKey];
@@ -4721,6 +4870,7 @@ function renderDropdown(q) {
             </div>${open ? `<div class="dd-group-sources">${its.map(it => ddItem(it.v, true)).join('')}</div>` : ''}`);
         } else {
           rowsHtml.push(ddItem(v));
+          if (community && v === community) rowsHtml.push(`<div class="dd-note">“${escapeText(hiddenHit)}” is in the phytoplankton community data. No separate species page.</div>`);
         }
       });
       return `
@@ -4749,6 +4899,7 @@ function selectVariable(vid) {
   const v = VARS.find(x => x.variable_id === vid);
   if (!v) return;
   selectedVar = v;
+  closePhytoPopup();
   SELECTED_REGION = null;   // a new selection starts on its overview, no region in focus
   dropdown.classList.remove('open');
   searchInput.value = resolvedPlainLabel(v);
@@ -4769,6 +4920,7 @@ function stationsForVarIsFallback(v) {
 // Banner text for a pooled dataset. Falls back to the old explanation-only
 // wording when regions.json is absent, so the page keeps working without it.
 function regionBannerText(v) {
+  if (isPhytoSummaryVar(v)) return `pooled into ${REGIONS.length || 4} regions, not per station`;
   const nr = regionsForVar(v).size;
   const total = (DS_REGIONS[v.dataset_key] || new Set()).size;
   const pooledNote = ` <span class="banner-note" title="${POOLED_WHY}">(pooled, not per-station)</span>`;
@@ -4932,7 +5084,7 @@ function regionPanelBreakdown(v) {
   const presence = st0 && st0.n != null;
   const windowNote = (st0 && !st0.full && yearRange) ? ` (${yearRange[0]}–${yearRange[1]}, dated samples only)` : '';
   const head = presence
-    ? `<div class="region-row region-row-head"><span>Region</span><span>Samples with cells</span><span>Mean cells/L</span></div>`
+    ? `<div class="region-row region-row-head"><span>Region</span><span>Samples with cells</span><span>Mean cells/100 mL</span></div>`
     : `<div class="region-row region-row-head"><span>Region</span><span>Samples</span></div>`;
   // what the columns mean lives in "About the regions" at the top of the panel
   // (Betty, 2026-09-28: too long here); only the year-window caveat stays
@@ -5012,7 +5164,7 @@ function showRegionPanel(r) {
         <div class="region-stats-name">${resolvedLabel(v)}</div>
         ${tile('Samples with cells', `<b>${st.n.toLocaleString()}</b> <span class="region-stat-unit">of ${st.N.toLocaleString()}</span>`
           + `<span class="region-bar" title="${pct}% of samples"><span style="width:${pct}%"></span></span>`)}
-        ${tile('Mean', `<b>${fmtCells(st.mean)}</b> <span class="region-stat-unit">cells/L</span>`)}
+        ${tile('Mean', `<b>${fmtCells(st.mean)}</b> <span class="region-stat-unit">cells/100 mL</span>`)}
         ${years}
       </div>`;
   }
@@ -5104,8 +5256,12 @@ function datasetSourceBoxHtml(v) {
     </div>`;
 }
 function variableSourceUrl(v) {
+  // the phytoplankton entry downloads from Data Zoo, where the provider's pooled
+  // tables are (Venrick, 2026-11-07)
+  if (isPhytoSummaryVar(v)) return PHYTO_DATAZOO;
   return (v.dataset_key === 'swfsc_ichthyo' && ZOOPLANKTON_VOLUME_FIELDS.has(v.name))
-    ? datasetUrlFor('sio_pic-zooplankton')
+    // the volume is NOAA's measurement, not the SIO PIC net tows
+    ? 'https://coastwatch.pfeg.noaa.gov/erddap/tabledap/erdCalCOFIzoovol.html'
     : (v.source && (v.source.access_url || v.source.metadata_url)) || datasetUrlFor(v.dataset_key);
 }
 // Per-station observation years for the currently-selected taxon, using the
@@ -5208,6 +5364,7 @@ function showVariablePanel(v) {
   document.getElementById('panel-header').style.display = 'block';
   document.getElementById('panel-header').classList.add('panel-header-flush');
   updateBackButton();
+  if (pooled && isPhytoSummaryVar(v) && REGIONS.length) { showPhytoPanel(v); return; }
   const { main, sci } = speciesTitleParts(v);
   document.getElementById('panel-station-id').innerHTML =
     `${variableEyebrowHtml(v)}<div class="vd-title">${variableTitleHtml(main || sci || '', v)}</div>`;
@@ -5235,8 +5392,8 @@ function showVariablePanel(v) {
        <div class="spinfo-note-hint region-card-legend">
          <p>Each sample is one cruise's water from a region's stations, pooled before counting.</p>
          <dl class="region-card-terms">
-           <dt>Samples with cells</dt><dd>samples where it was counted (&gt;&nbsp;0 cells/L)</dd>
-           <dt>Mean cells/L</dt><dd>average over all samples, including those with none</dd>
+           <dt>Samples with cells</dt><dd>samples where it was counted (&gt;&nbsp;0 cells/100 mL)</dd>
+           <dt>Mean cells/100 mL</dt><dd>average over all samples, including those with none</dd>
          </dl>
        </div>
        ${pooledInfoLinksHtml(v)}`
@@ -5577,7 +5734,7 @@ function applyDatasetFromUrl() {
   // row where it has taxa (the whole dataset, not whichever species sorts
   // first), else its first variable
   const vars = inventoryVarsFor(panelKey);
-  const first = vars.find(isAllTaxaVar) || vars[0];
+  const first = vars.find(isPhytoCommunityVar) || vars.find(isAllTaxaVar) || vars[0];
   if (first) selectVariable(first.variable_id);
 }
 

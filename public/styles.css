@@ -2848,7 +2848,7 @@ a.spinfo-open-btn:hover { background: var(--text); }
    white mode and the drop shadow"): a blue-grey page (--deep) with each working
    area as a white card — rounded, hairline border, soft shadow — instead of
    white bars separated by rules. The map is not framed: it runs edge to edge as
-   in dark, with one line down its left side (Betty, 2026-12-09). The side panel
+   in dark, with a grey strip and a line down its left side, in step with the bars above (Betty, 2026-12-09). The side panel
    stays a full-height white column.
    Light theme only; dark keeps its full-bleed layout. */
 :root[data-theme="light"] {
@@ -3111,4 +3111,4 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 .phyto-popup-codes { font-variant-numeric: tabular-nums; }
 .dd-note { padding: 2px 14px 8px 30px; font-size: 12px; color: var(--muted); }
 
-:root[data-theme="light"] .map-wrapper { border-left: 2px solid var(--card-border); }
+:root[data-theme="light"] .map-wrapper { margin-left: 16px; border-left: 2px solid var(--card-border); }

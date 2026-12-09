@@ -1865,9 +1865,9 @@ function applyStyles() {
       const on = selSet.has(s.grid_key);
       mk.setStyle(on
         ? { ...baseStyle(s), color: mapInk().hiStroke, weight: mapInk().hiWeight, fillColor: mapInk().hiFill, fillOpacity: 0.95, opacity: mapInk().hiOp }
-        : baseStyle(s, true));
+        : absentStyle(s));
     } else if (pooledSelection && REGIONS.length) {
-      mk.setStyle(baseStyle(s, true));
+      mk.setStyle(absentStyle(s));
     } else {
       // Marker size always reflects the station's full dataset coverage, so
       // it never shrinks or jumps as the year slider moves. Whether the
@@ -3882,7 +3882,7 @@ const MAP_INK = {
   dark: {
     stroke: '#cfd8e3', fill: '#4dabf7', fillOp: 0.72, noStroke: '#5a626b', noFill: '#3a3f44',
     dimFillOp: 0.12, dimOp: 0.2, hiStroke: '#fff3bf', hiFill: '#ffd84d', weight: 1, op: 0.9,
-    hiWeight: 2, hiOp: 1,
+    hiWeight: 2, hiOp: 1, absentOp: 0.2,
     regionOn:  { color: '#fff3bf', weight: 2, fillColor: '#ffd84d', fillOpacity: 0.28, opacity: 1, dashArray: null },
     regionOff: { color: '#5a626b', weight: 1, fillColor: '#3a3f44', fillOpacity: 0.10, opacity: 0.35, dashArray: null },
     // the clicked region (panel open): heavier edge and fill; the others as they were
@@ -3896,7 +3896,7 @@ const MAP_INK = {
     // marigold #ffb000 (was #f2a900): brighter, nearer dark mode's glow, chosen
     // over amber, mustard and a navy-rimmed gold from mockups (Betty, 2026-10-22)
     dimFillOp: 0, dimOp: 0.45, dimStroke: '#5a6675', hiStroke: '#7a4300', hiFill: '#ffb000', weight: 1, op: 0.75,
-    hiWeight: 1.5, hiOp: 0.85,
+    hiWeight: 1.5, hiOp: 0.85, absentOp: 0.3,
     // pooled regions on pale water (Betty, 2026-09-28: "looks bad in white mode"):
     // the dark theme's pale-yellow fill turned lime and its dark-grey "no data"
     // fill read as a smudge. Gold with a dark-amber edge for a region with data;
@@ -3926,6 +3926,11 @@ function baseStyle(s, dim = false) {
     fillOpacity: dim ? k.dimFillOp : (has ? k.fillOp : 0.35),
     opacity: dim ? k.dimOp : k.op
   };
+}
+// A station without the selected item steps back: a small, faint ring, so the
+// highlighted stations are what you see (Betty, 2026-12-09).
+function absentStyle(s) {
+  return { ...baseStyle(s, true), radius: 3, opacity: mapInk().absentOp };
 }
 function renderStations() {
   STATIONS.forEach(s => {

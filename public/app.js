@@ -1574,6 +1574,9 @@ const PHYTO_UNITS = 'cells/100 mL';
 const PHYTO_UNITS_WORDS = 'cells per 100 mL';
 const PHYTO_COMMUNITY = 'community';
 const PHYTO_DATAZOO = 'https://oceaninformatics.ucsd.edu/datazoo/catalogs/ccelter/datasets/254';
+// the package the three metadata tables come from, as calcofi.io's dataset page links it
+const PHYTO_EDI = 'https://portal.edirepository.org/nis/mapbrowse?packageid=knb-lter-cce.254.4';
+const phytoSourceLine = () => `<p class="phyto-meta-source">Source: <a href="${PHYTO_EDI}" target="_blank" rel="noopener">EDI knb-lter-cce.254.4 ↗</a>, E. Venrick's definitions workbook</p>`;
 // true = no page of its own for a single species: they leave the lists, and a
 // search for one answers with the community entry. Off until the provider agrees.
 const HIDE_PHYTO_SPECIES = true;
@@ -1615,11 +1618,10 @@ function showPhytoMetadata(tab) {
   document.getElementById('modal-backdrop').classList.add('open');
   body.innerHTML = tabs + '<div class="cov-empty">Loading…</div>';
   loadVenrick().then(j => {
-    body.innerHTML = `${tabs}<table class="phyto-meta-table">
+    body.innerHTML = `${phytoSourceLine()}${tabs}<table class="phyto-meta-table">
       <thead><tr>${t.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
       <tbody>${j[t.rows].map(row => `<tr>${row.map(c => `<td>${escapeText(c)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table>
-    <p class="phyto-meta-source">Source: ${escapeText(j.source)}.</p>`;
+    </table>`;
     body.scrollTop = 0;
   }).catch(e => {
     console.error(e);
@@ -1674,12 +1676,18 @@ function showPhytoPanel(v) {
   document.getElementById('panel-content').innerHTML = `
     <div class="panel-info-block vd">
       <p class="vd-desc">${description}</p>
-      <p class="vd-hint">Units: ${PHYTO_UNITS_WORDS} · <a href="#" class="phyto-meta-link">Metadata</a></p>
+      <p class="vd-hint">Units: ${PHYTO_UNITS_WORDS}</p>
       <div class="phyto-regions">${rows}</div>
+      <div class="phyto-meta-box">
+        <div class="vd-eyebrow">Metadata</div>
+        <p class="phyto-meta-note">Three tables, needed to read the data.</p>
+        ${PHYTO_META_TABS.map((t, k) => `<button type="button" class="phyto-meta-open" data-tab="${k}"><span>${t.label}</span><span aria-hidden="true">→</span></button>`).join('')}
+        ${phytoSourceLine()}
+      </div>
       ${datasetSourceBoxHtml(v)}
     </div>`;
   const content = document.getElementById('panel-content');
-  content.querySelector('.phyto-meta-link').addEventListener('click', e => { e.preventDefault(); showPhytoMetadata(0); });
+  content.querySelectorAll('.phyto-meta-open').forEach(el => el.addEventListener('click', () => showPhytoMetadata(+el.dataset.tab)));
   content.querySelectorAll('.phyto-region').forEach(el =>
     el.addEventListener('click', () => togglePhytoRegion(el.dataset.region)));
   markPhytoRows();
@@ -5258,6 +5266,14 @@ function variableStatHtml(v, after) {
   return `<div class="vd-stat"><span class="vd-num">${n.toLocaleString()}</span><span class="vd-num-label">${what}</span></div>
     ${fallback}${after || ''}`;
 }
+// the dataset description is cut at three lines; a click on it opens the rest
+function toggleSrcDesc(el) {
+  const box = el.closest('.vd-src'), more = box.querySelector('.vd-more');
+  if (!more) return;
+  const open = box.classList.toggle('desc-open');
+  more.textContent = open ? 'Show less' : 'Show more';
+  more.setAttribute('aria-expanded', String(open));
+}
 function datasetSourceBoxHtml(v) {
   const dk = v.dataset_key;
   const meta = DATASETS_META[dk] || {};
@@ -5265,7 +5281,8 @@ function datasetSourceBoxHtml(v) {
   return `<div class="vd-src">
       <div class="vd-eyebrow">From dataset</div>
       <div class="vd-src-name">${officialNameFor(dk) || datasetLabelFor(v)}</div>
-      ${meta.description ? `<p class="vd-src-desc">${meta.description}</p>` : ''}
+      ${meta.description ? `<p class="vd-src-desc" onclick="toggleSrcDesc(this)">${meta.description}</p>` : ''}
+      ${(meta.description || '').length > 140 ? `<button type="button" class="vd-more" aria-expanded="false" onclick="toggleSrcDesc(this)">Show more</button>` : ''}
       ${src ? `<a href="${src}" target="_blank" rel="noopener" class="vd-dl">${DOWNLOAD_ICON}Download Dataset</a>` : ''}
       <a href="${datasetPageUrlFor(dk)}" target="_blank" rel="noopener" class="vd-about">About this dataset →</a>
     </div>`;

@@ -3093,7 +3093,17 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
    over amber, deep gold, old gold and the interim deep blue) */
 :root[data-theme="light"] .inventory-subcategory-header { color: #a16207; font-weight: 600; }
 /* phytoplankton community / group totals: region rows, metadata tables, map popup */
-.phyto-meta-link { color: var(--accent); }
+.phyto-meta-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.phyto-meta-note { font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; }
+.phyto-meta-open { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-top: 6px; text-align: left;
+  font: inherit; font-size: 13px; color: var(--text); background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+.phyto-meta-open:hover { border-color: var(--accent); }
+.phyto-meta-box .phyto-meta-source { margin-top: 8px; }
+.phyto-meta-source a { color: var(--accent); }
+.vd-src.desc-open .vd-src-desc { display: block; overflow: visible; }
+.vd-src-desc { cursor: pointer; }
+.vd-more { display: block; font: 600 12px 'Station Sans', sans-serif; color: var(--accent); background: none; border: 0; padding: 4px 0 0; cursor: pointer; }
 .phyto-regions { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
 .phyto-region { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: baseline; text-align: left;
   font: inherit; font-size: 13px; color: var(--text); background: transparent; border: 1px solid var(--border);

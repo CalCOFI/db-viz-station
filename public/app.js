@@ -1196,7 +1196,12 @@ loadDataVersion().then(() => Promise.all([
   // open framed on the core 75-station grid, not centred on a fixed point
   // (Betty, 2026-12-09)
   const core = STATIONS.filter(s => s.pattern === 'standard').map(s => [s.lat, s.lon]);
-  if (core.length) map.fitBounds(core, { padding: [24, 24] });
+  // one level wider than a tight fit, so the coast around the grid shows
+  // (Betty, 2026-12-09: "zoomed out 2 scrolls")
+  if (core.length) {
+    const box = L.latLngBounds(core);
+    map.setView(box.getCenter(), map.getBoundsZoom(box, false, L.point(48, 48)) - 1);
+  }
   applyDatasetFromUrl();
   // Deferred, non-blocking (see below). The first-visit auto-tour waits on it
   // rather than firing immediately: its Depth Profiles step needs a station

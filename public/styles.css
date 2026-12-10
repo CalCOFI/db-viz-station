@@ -47,7 +47,7 @@
      accent2) left secondary text, count pills and the yellow section headers
      at 1.5-3:1 on white (Betty, 2026-09-28: "the contrast is terrible").
      Every text pairing below is >= 4.5:1 on white and on --deep. */
-  --ocean: #ffffff;
+  --ocean: #f8f9fa;
   --deep: #eef2f7;
   --surface: #f5f8fb;
   --accent: #00629b;
@@ -57,7 +57,7 @@
   --text: #182b49;
   --muted: #4b5560;
   --muted-2: #5a6675;
-  --panel: #ffffff;
+  --panel: #f8f9fa;
   --border: #cfd8e2;
   --glow: 0 1px 3px rgba(23, 40, 60, 0.14);
   --ink: 24, 43, 73;
@@ -2690,11 +2690,11 @@ a.spinfo-open-btn:hover { background: var(--text); }
 :root[data-theme="light"] .search-input {
   /* a card-weight edge like its neighbours; the thick navy outline was the one
      heavy line on the page (Betty, 2026-09-28: "does not need to stand out so much") */
-  background: #ffffff; border: 1px solid var(--rule); color: var(--text);
+  background: var(--panel); border: 1px solid var(--rule); color: var(--text);
 }
 :root[data-theme="light"] .search-input::placeholder { color: #6b7684; }
 :root[data-theme="light"] .search-input:focus {
-  border-color: var(--accent); background: #ffffff;
+  border-color: var(--accent); background: var(--panel);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
 }
 :root[data-theme="light"] .dropdown {
@@ -2712,9 +2712,9 @@ a.spinfo-open-btn:hover { background: var(--text); }
   background: #e3eef6; color: var(--text); border-bottom-color: var(--border);
 }
 :root[data-theme="light"] .search-banner b { color: var(--accent); }
-:root[data-theme="light"] .year-slider { background: #ffffff; }
+:root[data-theme="light"] .year-slider { background: var(--panel); }
 :root[data-theme="light"] #side-panel {
-  background: #ffffff; border-left: 1px solid var(--border);
+  background: var(--panel); border-left: 1px solid var(--border);
 }
 :root[data-theme="light"] .inventory-title { color: var(--text); }
 :root[data-theme="light"] .inventory-title::after { background: var(--accent); opacity: 1; }
@@ -2722,7 +2722,7 @@ a.spinfo-open-btn:hover { background: var(--text); }
 :root[data-theme="light"] .inventory-view-tabs { background: #e6ecf2; }
 :root[data-theme="light"] .inventory-view-tab { color: var(--muted); }
 :root[data-theme="light"] .inventory-view-tab-active {
-  background: #ffffff; color: var(--accent); box-shadow: var(--card-shadow);
+  background: var(--panel); color: var(--accent); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .inventory-row { border-bottom-color: #e3e8ee; }
 :root[data-theme="light"] .inventory-row-open { background: #edf4fa; }
@@ -2734,25 +2734,25 @@ a.spinfo-open-btn:hover { background: var(--text); }
 /* cards: stat tiles, dataset accordions and cards, the variable note box */
 :root[data-theme="light"] .cov-summary > div,
 :root[data-theme="light"] .ds-accordion-row {
-  background: #ffffff; border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+  background: var(--panel); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .ds-accordion-row { border-radius: 10px; }
-:root[data-theme="light"] .ds-accordion-header { background: #ffffff; }
+:root[data-theme="light"] .ds-accordion-header { background: var(--panel); }
 :root[data-theme="light"] .ds-accordion-header:hover { background: var(--surface); }
 :root[data-theme="light"] .ds-accordion-count { background: #dcebf6; color: var(--accent-d); }
 :root[data-theme="light"] .ds-card {
   border-color: var(--card-border); border-left-color: var(--c);
-  background: color-mix(in srgb, var(--c, var(--accent)) 5%, #ffffff);
+  background: color-mix(in srgb, var(--c, var(--accent)) 5%, var(--panel));
 }
 :root[data-theme="light"] .ds-realm.env { background: #dcebf6; color: #00507e; }
 :root[data-theme="light"] .ds-realm.bio { background: #dcf1e2; color: #1a6b33; }
 :root[data-theme="light"] .spinfo-note {
-  border: 1px solid var(--card-border); background: #ffffff; box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border); background: var(--panel); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .spinfo-note.region-pool {
   border-color: rgba(var(--accent-rgb), 0.45); background: #f3f8fc;
 }
-:root[data-theme="light"] .region-stat { background: #ffffff; border-color: var(--card-border); box-shadow: var(--card-shadow); }
+:root[data-theme="light"] .region-stat { background: var(--panel); border-color: var(--card-border); box-shadow: var(--card-shadow); }
 :root[data-theme="light"] .panel-tabs { background: #e6ecf2; border-color: var(--card-border); }
 :root[data-theme="light"] .panel-tab.active { color: #ffffff; }
 :root[data-theme="light"] .panel-tab.active .panel-tab-count { color: #ffffff; }
@@ -2767,7 +2767,7 @@ a.spinfo-open-btn:hover { background: var(--text); }
    which on the light palette is dark-on-dark (#04263d on #4b5560, ~1.8:1) */
 :root[data-theme="light"] #feedback-button,
 :root[data-theme="light"] #about-button {
-  background: #ffffff; color: var(--accent); border: 1px solid var(--card-border);
+  background: var(--panel); color: var(--accent); border: 1px solid var(--card-border);
   box-shadow: 0 2px 6px rgba(23, 40, 60, 0.18);
 }
 :root[data-theme="light"] #walkthrough-button { background: #007bc2; color: #ffffff; }
@@ -2857,11 +2857,11 @@ a.spinfo-open-btn:hover { background: var(--text); }
 :root[data-theme="light"] .cc-header { background: var(--deep); border-bottom: 1px solid var(--border); }
 :root[data-theme="light"] .search-bar { background: var(--deep); border-bottom: none; padding: 10px 12px 8px; }
 :root[data-theme="light"] .search-input { box-shadow: var(--card-shadow); }
-:root[data-theme="light"] .clear-btn { background: #ffffff; box-shadow: var(--card-shadow); }
+:root[data-theme="light"] .clear-btn { background: var(--panel); box-shadow: var(--card-shadow); }
 :root[data-theme="light"] .search-banner,
 :root[data-theme="light"] .year-slider {
   margin: 0 12px 8px; border: 1px solid var(--card-border); border-radius: 10px;
-  background: #ffffff; box-shadow: var(--card-shadow);
+  background: var(--panel); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .search-banner { padding: 8px 14px; }
 :root[data-theme="light"] .year-slider { padding: 8px 14px; }
@@ -2991,7 +2991,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 :root[data-theme="light"] {
   --muted: #39434f;        /* was #4b5560 */
   --muted-2: #444f5c;      /* was #5a6675 */
-  --deep: #f3f1ec;         /* page ground, a warm off-white; the card shadows carry the contrast (2026-12-09) */
+  --deep: #e9ebee;         /* page ground, a soft grey; boxes are #f8f9fa, not stark white (2026-12-09) */
   --border: #bcc7d3;       /* was #cfd8e2 */
   --rule: #a9b6c4;         /* was #b8c4d0 */
   --card-border: rgba(150, 164, 182, 0.9);
@@ -3001,7 +3001,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 :root[data-theme="light"] .search-input::placeholder { color: #57626f; }
 /* category list */
 :root[data-theme="light"] .inventory-subtitle { color: #2c3642; }
-:root[data-theme="light"] .inventory-view-tabs { background: #e8e5de; }
+:root[data-theme="light"] .inventory-view-tabs { background: #e3e6ea; }
 :root[data-theme="light"] .inventory-view-tab { color: #26303b; }
 :root[data-theme="light"] .inventory-label, :root[data-theme="light"] .inventory-subitem-name { color: #0b1a30; }
 :root[data-theme="light"] .inventory-row { border-bottom-color: #c3cdd8; }
@@ -3021,12 +3021,12 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 /* variable / station / region panel */
 :root[data-theme="light"] .vd-desc, :root[data-theme="light"] .vd-hint, :root[data-theme="light"] .vd-src-desc { color: #2c3642; }
 :root[data-theme="light"] .vd-eyebrow, :root[data-theme="light"] .vd-code { color: #9e5f00; }
-:root[data-theme="light"] .vd-src { background: #ffffff; border-color: var(--rule); box-shadow: 0 1px 3px rgba(23, 40, 60, 0.08); }
+:root[data-theme="light"] .vd-src { background: var(--panel); border-color: var(--rule); box-shadow: 0 1px 3px rgba(23, 40, 60, 0.08); }
 /* the panel turns grey-blue once a variable, station or region is open; the
    home category list stays white ("category list not need to be grey-blue").
    #panel-empty is shown and hidden by an inline display style. */
 :root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]),
-:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]) > .panel { background: #f6f4f0; }
+:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]) > .panel { background: #eef0f3; }
 /* dark-on-light reads thinner than light-on-dark: small body text one step heavier */
 :root[data-theme="light"] .vd-desc, :root[data-theme="light"] .vd-hint, :root[data-theme="light"] .vd-src-desc,
 :root[data-theme="light"] .vd-num-label, :root[data-theme="light"] .spinfo-note-years,
@@ -3075,7 +3075,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
   border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; cursor: pointer;
 }
 .inventory-jumpnav-select:focus { outline: 2px solid rgba(var(--accent-rgb), 0.35); outline-offset: 1px; }
-:root[data-theme="light"] .inventory-jumpnav-select { background: #ffffff; border-color: var(--rule); }
+:root[data-theme="light"] .inventory-jumpnav-select { background: var(--panel); border-color: var(--rule); }
 /* section labels in light mode: deep blue instead of gold. Every gold that
    holds contrast on white reads mustard/brown, every brighter one is faint
    (Betty, 2026-10-22: "the mustard color hard to read"); the panel's gold

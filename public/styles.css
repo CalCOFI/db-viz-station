@@ -3068,14 +3068,22 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
 }
 :root[data-theme="light"] .vd-eyebrow { font-weight: 800; font-size: 11px; color: #9a5c00; }
 /* A-Z jump: a letter dropdown (see jumpNav in app.js); replaces the keypad */
-.inventory-jumpnav { display: flex; align-items: center; gap: 10px; padding: 8px 4px 10px; flex-wrap: wrap; }
+.inventory-jumpnav { display: flex; align-items: center; gap: 10px; padding: 8px 4px 10px; flex-wrap: wrap; position: relative; }
 .inventory-jumpnav-label, .inventory-jumpnav-count { font: 500 12.5px 'Station Sans', sans-serif; color: var(--muted); }
-.inventory-jumpnav-select {
-  font: 600 13px 'Station Sans', sans-serif; color: var(--text); background: var(--surface);
-  border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; cursor: pointer;
+.jump-btn, .jump-grid button { font: 700 13px 'Station Sans', sans-serif; color: var(--text); cursor: pointer; }
+.jump-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; }
+.jump-grid {
+  position: absolute; top: 100%; left: 0; z-index: 20; display: grid; grid-template-columns: repeat(7, 32px); gap: 3px;
+  padding: 8px; background: var(--deep); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
 }
-.inventory-jumpnav-select:focus { outline: 2px solid rgba(var(--accent-rgb), 0.35); outline-offset: 1px; }
-:root[data-theme="light"] .inventory-jumpnav-select { background: var(--panel); border-color: var(--rule); }
+.jump-grid[hidden] { display: none; }
+.jump-grid button { background: none; border: 0; border-radius: 5px; height: 30px; }
+.jump-grid button:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); }
+.jump-grid button[aria-pressed="true"] { background: var(--accent); color: var(--deep); }
+.jump-grid button:disabled { opacity: 0.3; cursor: default; }
+:root[data-theme="light"] .jump-btn { background: var(--panel); border-color: var(--rule); }
+:root[data-theme="light"] .jump-grid { background: var(--panel); border-color: var(--rule); box-shadow: 0 8px 22px rgba(23, 40, 60, 0.22); }
+:root[data-theme="light"] .jump-grid button[aria-pressed="true"] { color: #ffffff; }
 /* section labels in light mode: deep blue instead of gold. Every gold that
    holds contrast on white reads mustard/brown, every brighter one is faint
    (Betty, 2026-10-22: "the mustard color hard to read"); the panel's gold

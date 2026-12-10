@@ -3747,18 +3747,20 @@ function renderVarList(groupKey, vars) {
   // shifting around as data changes.
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const letterOf = v => { const l = sortNameFor(v)[0]; return /[A-Za-z]/.test(l) ? l.toUpperCase() : '#'; };
-  // A letter dropdown, not a 26-button keypad (Betty, 2026-10-22: "not sure
-  // if i like the keypad", chosen over a letter strip and a type-to-filter
-  // box from mockups). Only letters with entries are offered.
+  // One button that opens a small grid of letters (Betty, 2026-12-09: the
+  // browser's own dropdown was a tall strip over the list, "dropdown is weird";
+  // before that, 2026-10-22, she turned down an always-open keypad). Letters
+  // with no entries are greyed out.
   const jumpNav = (listId, items, activeLetter) => {
     if (items.length < 150) return '';
     const present = ALPHABET.filter(l => items.some(v => letterOf(v) === l));
     const shown = items.filter(v => letterOf(v) === activeLetter).length;
     return `<div class="inventory-jumpnav" id="${listId}-nav">
-        <label class="inventory-jumpnav-label" for="${listId}-letter">Names starting with</label>
-        <select class="inventory-jumpnav-select" id="${listId}-letter" onchange="jumpToLetter('${listId}', this.value)">
-          ${present.map(l => `<option value="${l}"${l === activeLetter ? ' selected' : ''}>${l}</option>`).join('')}
-        </select>
+        <span class="inventory-jumpnav-label">Names starting with</span>
+        <button type="button" class="jump-btn" aria-expanded="false" aria-label="Choose a letter" onclick="toggleLetters(this)">${activeLetter} ▾</button>
+        <div class="jump-grid" hidden>
+          ${ALPHABET.map(l => `<button type="button" data-l="${l}" aria-pressed="${l === activeLetter}"${present.includes(l) ? '' : ' disabled'} onclick="jumpToLetter('${listId}', '${l}')">${l}</button>`).join('')}
+        </div>
         <span class="inventory-jumpnav-count">${shown} shown</span>
       </div>`;
   };
@@ -3832,6 +3834,22 @@ function toggleFold(btn) {
   btn.setAttribute('aria-expanded', String(open));
   body.hidden = !open;
 }
+// the A–Z grid: one open at a time; a click elsewhere or Escape closes it
+function closeLetters() {
+  document.querySelectorAll('.jump-grid').forEach(g => {
+    g.hidden = true;
+    g.previousElementSibling?.setAttribute('aria-expanded', 'false');
+  });
+}
+function toggleLetters(btn) {
+  const grid = btn.nextElementSibling;
+  const open = grid.hidden;
+  closeLetters();
+  grid.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+}
+document.addEventListener('click', e => { if (!e.target.closest('.inventory-jumpnav')) closeLetters(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLetters(); });
 function jumpToLetter(listId, letter) {
   const container = document.getElementById(listId);
   const nav = document.getElementById(listId + '-nav');
@@ -3843,7 +3861,9 @@ function jumpToLetter(listId, letter) {
     if (on) shown++;
   });
   if (nav) {
-    const sel = nav.querySelector('select'); if (sel) sel.value = letter;
+    const btn = nav.querySelector('.jump-btn'); if (btn) btn.textContent = `${letter} ▾`;
+    nav.querySelectorAll('.jump-grid button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === letter)));
+    closeLetters();
     const cnt = nav.querySelector('.inventory-jumpnav-count'); if (cnt) cnt.textContent = `${shown} shown`;
   }
 }

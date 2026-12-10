@@ -3131,3 +3131,7 @@ a.vd-about:hover { border-bottom-color: var(--accent); }
    22px = the list's 30px left padding less its 8px right */
 .inventory-sublist .inventory-subitem { margin-left: -22px; padding-left: 32px; transition: none; }
 .inventory-sublist .inventory-sublinks .inventory-subitem { margin-left: 0; padding-left: 10px; }
+
+/* group headers inside a category list: bigger, bolder, darker (Betty, 2026-12-09) */
+.inventory-subcategory-header { font-size: 11.5px; font-weight: 800; }
+:root[data-theme="light"] .inventory-subcategory-header { color: #6b4000; font-weight: 800; }

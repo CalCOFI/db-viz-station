@@ -3544,6 +3544,16 @@ function birdMammalGroup(v) {
   if (cn.includes('turtle')) return 'Sea Turtles';
   return 'Seabirds';
 }
+// The mammals seen so far are logged in passing on the seabird survey, so they
+// are headed "Incidental sightings" (Betty, 2026-12-09). Any other dataset that
+// brings mammals gets its own header: its short name from the release.
+const INCIDENTAL_DATASETS = new Set(['farallon_bird-mammal', 'calcofi_bird_mammal_census']);
+function marineGroup(v) {
+  if (birdMammalGroup(v) === 'Sea Turtles') return 'Sea Turtles';
+  if (INCIDENTAL_DATASETS.has(v.dataset_key)) return 'Incidental sightings';
+  const meta = DATASETS_META[v.dataset_key];
+  return (meta && meta.dataset_name_short) || dsMeta(v.dataset_key).label;
+}
 // Splits "Fish Eggs & Larvae" the same way — first by dataset (CUFES vs
 // Ichthyoplankton are different collection methods, not just different
 // species), then Ichthyoplankton's ~1150 taxa further by rank (the ~460
@@ -3592,7 +3602,7 @@ const LOOSE_GROUPERS = {
     // ~300 taxa: each section stays folded until its header is clicked; the
     // totals stay open as the summary (2026-09-28)
     foldable: true, openByDefault: ['Group totals'], headerless: 'Community' },
-  'Marine Mammals & Turtles': { order: ['Marine Mammals', 'Sea Turtles'], group: birdMammalGroup },
+  'Marine Mammals & Turtles': { order: ['Incidental sightings', 'Sea Turtles'], group: marineGroup, extra: true },
   'Fish Eggs & Larvae': {
     order: ['CUFES (Underway Egg Counts)', 'Ichthyoplankton (Fish Eggs & Larvae)'],
     group: fishEggsGroup },
@@ -3781,7 +3791,9 @@ function renderVarList(groupKey, vars) {
   if (grouper) {
     const groups = {};
     loose.forEach(v => (groups[grouper.group(v)] ||= []).push(v));
-    looseHtml = grouper.order.filter(g => groups[g]?.length)
+    // `extra`: groups named from the data (a dataset's name) follow the listed ones
+    const order = grouper.extra ? [...new Set([...grouper.order, ...Object.keys(groups)])] : grouper.order;
+    looseHtml = order.filter(g => groups[g]?.length)
       .map((g, i) => {
         const listId = groupKey.replace(/\W+/g, '') + '-' + i;
         const items = groups[g];

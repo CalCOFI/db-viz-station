@@ -2115,7 +2115,7 @@ select optgroup {
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.15);
 }
 .inventory-row-open { background: rgba(var(--accent-rgb), 0.08); }
-.inventory-label { font-size: 12.5px; font-weight: 500; letter-spacing: 0.1px; color: var(--text); flex: 1; }
+.inventory-label { font-size: 11.5px; font-weight: 500; letter-spacing: 0.1px; color: var(--text); flex: 1; }
 .inventory-count {
   font-family: 'Space Mono', monospace;
   font-size: 11px;

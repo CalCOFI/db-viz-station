@@ -2933,7 +2933,7 @@ const FAMILY_CATEGORY = {
 function categoryOf(v) {
   const c = datasetCategoryOf(v);
   if (c !== 'Seabirds & Marine Mammals') return c;
-  return birdMammalGroup(v) === 'Seabirds' ? 'Seabirds' : 'Marine Mammals & Turtles';
+  return birdMammalGroup(v) === 'Seabirds' ? 'Seabirds' : 'Marine Mammals';
 }
 function datasetCategoryOf(v) {
   if (v.dataset_key === 'swfsc_ichthyo' && ['small_plankton_biomass', 'total_plankton_biomass'].includes(v.display_name)) return 'Zooplankton';
@@ -2949,7 +2949,7 @@ function datasetCategoryOf(v) {
 }
 const CATEGORY_ORDER = ['Physical Oceanography', 'Nutrients & Chemistry', 'Productivity & Pigments',
   'Carbonate System', 'Meteorology & Sea State', 'Phytoplankton', 'Picoplankton & Bacteria', 'Zooplankton',
-  'Euphausiids (Krill)', 'Seabirds', 'Marine Mammals & Turtles', 'Mesopelagic Fish', 'Fish Eggs & Larvae',
+  'Euphausiids (Krill)', 'Seabirds', 'Marine Mammals', 'Mesopelagic Fish', 'Fish Eggs & Larvae',
   // the release tags calcofi_2022-edna with this category, but it was missing
   // here, so its 19 variables showed under By Dataset and were dropped from
   // By Category (1,885 vs 1,904 variables; Betty, 2026-10-22). Order and icon
@@ -2970,7 +2970,7 @@ const CATEGORY_ICON = {
   'Fish Eggs & Larvae': 'cat-ichthyo',
   'Mesopelagic Fish': 'cat-fish',
   'Seabirds': 'cat-birds-mammals',
-  'Marine Mammals & Turtles': 'cat-whale',
+  'Marine Mammals': 'cat-whale',
   'Genomics & eDNA': 'cat-genomics',
 };
 function catLabel(c) { return CATEGORY_ICON[c] ? `<i class="cc-i cc-i-${CATEGORY_ICON[c]} cat-icon" aria-hidden="true"></i> ${c}` : c; }
@@ -3602,7 +3602,7 @@ const LOOSE_GROUPERS = {
     // ~300 taxa: each section stays folded until its header is clicked; the
     // totals stay open as the summary (2026-09-28)
     foldable: true, openByDefault: ['Group totals'], headerless: 'Community' },
-  'Marine Mammals & Turtles': { order: ['Incidental sightings', 'Sea Turtles'], group: marineGroup, extra: true },
+  'Marine Mammals': { order: ['Incidental sightings', 'Sea Turtles'], group: marineGroup, extra: true },
   'Fish Eggs & Larvae': {
     order: ['CUFES (Underway Egg Counts)', 'Ichthyoplankton (Fish Eggs & Larvae)'],
     group: fishEggsGroup },

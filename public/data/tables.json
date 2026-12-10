@@ -1,16 +1,16 @@
 {
- "version": "v2026.12.08",
+ "version": "v2026.12.09",
  "layout": "canonical",
  "tables": {
   "obs": {
    "urls": [
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_2022-edna/3441724918a5ad35c8501a0b/data_0.parquet",
-    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_bottle-derived/a20f0185a4d9c9a06a1afe50/data_0.parquet",
-    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_bottle/1d66344f2a69ad5ea07dba5e/data_0.parquet",
+    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_bottle-derived/caa7d0c926a6c1f9a13ce28e/data_0.parquet",
+    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_bottle/ac14075be48d7aa98dfc4bba/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_ctd-cast/4666ffa0001b3a934127d777/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_ctd-derived/a7d3972a1a405a34316f102d/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_dic/cd4844edd3b8631f227b4056/data_0.parquet",
-    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_mets/da7aa837871d77a6a19be918/data_0.parquet",
+    "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_mets/3eaf95366a99be0816d722be/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_phyllosoma/cc95b3f38faeee4533bdb426/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=calcofi_phytoplankton/040d78578118eb851a30deba/data_0.parquet",
     "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/dataset_key=cce-lter_euphausiids/b63261a02985e7f8c955e557/data_0.parquet",
@@ -27,11 +27,11 @@
    "hive": true,
    "canonical": true,
    "partition_by": "dataset_key",
-   "single_file": "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/074c82b3b649edd9326b418a/obs.parquet"
+   "single_file": "https://storage.googleapis.com/calcofi-db/ducklake/tables/obs/8c07c5e430c3fafe74aefd06/obs.parquet"
   },
   "taxon": {
    "urls": [
-    "https://storage.googleapis.com/calcofi-db/ducklake/tables/taxon/496f8538338f04946d36408b/taxon.parquet"
+    "https://storage.googleapis.com/calcofi-db/ducklake/tables/taxon/06ae4ee5f824f19d53ddae5b/taxon.parquet"
    ],
    "hive": false,
    "canonical": true,

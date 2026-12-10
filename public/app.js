@@ -3899,12 +3899,12 @@ const MAP_INK = {
     regionsOnTop: false
   },
   light: {
-    stroke: '#ffffff', fill: '#00629b', fillOp: 0.8, noStroke: '#8d959e', noFill: '#aab4bf',
+    stroke: '#ffffff', fill: '#00629b', fillOp: 0.92, noStroke: '#8d959e', noFill: '#aab4bf',
     // a dimmed station is an empty ring (Betty, 2026-09-28: grey "doesn't help. the
     // stations should just be not there, maybe just outline no fill")
     // marigold #ffb000 (was #f2a900): brighter, nearer dark mode's glow, chosen
     // over amber, mustard and a navy-rimmed gold from mockups (Betty, 2026-10-22)
-    dimFillOp: 0, dimOp: 0.45, dimStroke: '#5a6675', hiStroke: '#7a4300', hiFill: '#ffb000', weight: 2.25, op: 1,
+    dimFillOp: 0, dimOp: 0.45, dimStroke: '#5a6675', hiStroke: '#7a4300', hiFill: '#ffb000', weight: 1.5, op: 0.9,
     hiWeight: 1.5, hiOp: 0.85, absentOp: 0.3,
     // pooled regions on pale water (Betty, 2026-09-28: "looks bad in white mode"):
     // the dark theme's pale-yellow fill turned lime and its dark-grey "no data"

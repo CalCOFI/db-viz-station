@@ -1,3 +1,14 @@
+/* App text: Source Sans, the font of the other calcofi.io sites, in place of
+   Inter (Betty, 2026-12-09, chosen from mockups). size-adjust because its
+   letters run smaller than Inter's at the same px size. */
+@font-face {
+  font-family: 'Station Sans';
+  src: url('https://calcofi.io/brand/v2/fonts/SourceSans3-VF.woff2') format('woff2');
+  font-weight: 200 900;
+  size-adjust: 115%;
+  font-display: swap;
+}
+
 :root {
   --ocean: #0a1628;
   --deep: #061020;
@@ -36,7 +47,7 @@
      accent2) left secondary text, count pills and the yellow section headers
      at 1.5-3:1 on white (Betty, 2026-09-28: "the contrast is terrible").
      Every text pairing below is >= 4.5:1 on white and on --deep. */
-  --ocean: #ffffff;
+  --ocean: #f8f9fa;
   --deep: #eef2f7;
   --surface: #f5f8fb;
   --accent: #00629b;
@@ -46,7 +57,7 @@
   --text: #182b49;
   --muted: #4b5560;
   --muted-2: #5a6675;
-  --panel: #ffffff;
+  --panel: #f8f9fa;
   --border: #cfd8e2;
   --glow: 0 1px 3px rgba(23, 40, 60, 0.14);
   --ink: 24, 43, 73;
@@ -362,7 +373,7 @@ ol {
   color: #04263d;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 13px;
   font-weight: 600;
   z-index: 1000;
@@ -393,7 +404,7 @@ ol {
   border: 1.5px solid rgba(var(--ink), 0.35);
   border-radius: 6px;
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 14px;
   line-height: 1.5;
   padding: 10px 12px;
@@ -427,7 +438,7 @@ ol {
   border: none;
   background: var(--accent);
   color: var(--deep);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -638,7 +649,7 @@ ol {
 }
 
 .compare-bar-desc {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 11.5px;
   line-height: 1.5;
   color: var(--muted);
@@ -654,7 +665,7 @@ ol {
 }
 
 #compare-count {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -699,7 +710,7 @@ ol {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 12px;
   cursor: pointer;
   box-sizing: border-box;
@@ -827,7 +838,7 @@ ol {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--ink), 0.06);
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 11px;
   cursor: pointer;
   white-space: nowrap;
@@ -2032,7 +2043,7 @@ select optgroup {
 }
 .inventory-panel { padding: 28px 22px 16px; width: 100%; }
 .inventory-title {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -2051,7 +2062,7 @@ select optgroup {
   border-radius: 2px;
 }
 .inventory-subtitle {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 12px;
   color: var(--muted);
   line-height: 1.6;
@@ -2072,7 +2083,7 @@ select optgroup {
   width: fit-content;
 }
 .inventory-view-tab {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--muted);
@@ -2104,7 +2115,7 @@ select optgroup {
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.15);
 }
 .inventory-row-open { background: rgba(var(--accent-rgb), 0.08); }
-.inventory-label { font-size: 12.5px; font-weight: 500; letter-spacing: 0.1px; color: var(--text); flex: 1; }
+.inventory-label { font-size: 11.5px; font-weight: 500; letter-spacing: 0.1px; color: var(--text); flex: 1; }
 .inventory-count {
   font-family: 'Space Mono', monospace;
   font-size: 11px;
@@ -2243,7 +2254,7 @@ body, .panel, .dd-item, .inventory-label, .inventory-subitem-name,
 .browse-pill, .modal-body, .about-content, .data-link-name,
 .dropdown-group-header, .ds-accordion-label, .cov-summary, .var-panel,
 .ds-stats, .panel-empty-text {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Station Sans', sans-serif;
 }
 
 /* Two-font system: Inter for everything readable (body, titles, prose,
@@ -2606,23 +2617,6 @@ a.spinfo-open-btn {
   text-decoration: none;
 }
 a.spinfo-open-btn:hover { background: var(--text); }
-/* Bordered pill row, its own distinct row with room above it. */
-a.spinfo-full-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 14px 4px 20px;
-  padding: 11px 14px;
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 5px;
-  text-align: center;
-  font-family: 'Inter', sans-serif;
-  font-size: 12.5px;
-  color: var(--accent);
-  text-decoration: none;
-}
-a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
 
 /* "Surveys (N)" affordance on a dataset card — the cruises behind that
    card's n_surveys count. Originally a separate "Surveys (N)" disclosure row
@@ -2696,11 +2690,11 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
 :root[data-theme="light"] .search-input {
   /* a card-weight edge like its neighbours; the thick navy outline was the one
      heavy line on the page (Betty, 2026-09-28: "does not need to stand out so much") */
-  background: #ffffff; border: 1px solid var(--rule); color: var(--text);
+  background: var(--panel); border: 1px solid var(--rule); color: var(--text);
 }
 :root[data-theme="light"] .search-input::placeholder { color: #6b7684; }
 :root[data-theme="light"] .search-input:focus {
-  border-color: var(--accent); background: #ffffff;
+  border-color: var(--accent); background: var(--panel);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
 }
 :root[data-theme="light"] .dropdown {
@@ -2718,9 +2712,9 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
   background: #e3eef6; color: var(--text); border-bottom-color: var(--border);
 }
 :root[data-theme="light"] .search-banner b { color: var(--accent); }
-:root[data-theme="light"] .year-slider { background: #ffffff; }
+:root[data-theme="light"] .year-slider { background: var(--panel); }
 :root[data-theme="light"] #side-panel {
-  background: #ffffff; border-left: 1px solid var(--border);
+  background: var(--panel); border-left: 1px solid var(--border);
 }
 :root[data-theme="light"] .inventory-title { color: var(--text); }
 :root[data-theme="light"] .inventory-title::after { background: var(--accent); opacity: 1; }
@@ -2728,7 +2722,7 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
 :root[data-theme="light"] .inventory-view-tabs { background: #e6ecf2; }
 :root[data-theme="light"] .inventory-view-tab { color: var(--muted); }
 :root[data-theme="light"] .inventory-view-tab-active {
-  background: #ffffff; color: var(--accent); box-shadow: var(--card-shadow);
+  background: var(--panel); color: var(--accent); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .inventory-row { border-bottom-color: #e3e8ee; }
 :root[data-theme="light"] .inventory-row-open { background: #edf4fa; }
@@ -2740,25 +2734,25 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
 /* cards: stat tiles, dataset accordions and cards, the variable note box */
 :root[data-theme="light"] .cov-summary > div,
 :root[data-theme="light"] .ds-accordion-row {
-  background: #ffffff; border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+  background: var(--panel); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .ds-accordion-row { border-radius: 10px; }
-:root[data-theme="light"] .ds-accordion-header { background: #ffffff; }
+:root[data-theme="light"] .ds-accordion-header { background: var(--panel); }
 :root[data-theme="light"] .ds-accordion-header:hover { background: var(--surface); }
 :root[data-theme="light"] .ds-accordion-count { background: #dcebf6; color: var(--accent-d); }
 :root[data-theme="light"] .ds-card {
   border-color: var(--card-border); border-left-color: var(--c);
-  background: color-mix(in srgb, var(--c, var(--accent)) 5%, #ffffff);
+  background: color-mix(in srgb, var(--c, var(--accent)) 5%, var(--panel));
 }
 :root[data-theme="light"] .ds-realm.env { background: #dcebf6; color: #00507e; }
 :root[data-theme="light"] .ds-realm.bio { background: #dcf1e2; color: #1a6b33; }
 :root[data-theme="light"] .spinfo-note {
-  border: 1px solid var(--card-border); background: #ffffff; box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border); background: var(--panel); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .spinfo-note.region-pool {
   border-color: rgba(var(--accent-rgb), 0.45); background: #f3f8fc;
 }
-:root[data-theme="light"] .region-stat { background: #ffffff; border-color: var(--card-border); box-shadow: var(--card-shadow); }
+:root[data-theme="light"] .region-stat { background: var(--panel); border-color: var(--card-border); box-shadow: var(--card-shadow); }
 :root[data-theme="light"] .panel-tabs { background: #e6ecf2; border-color: var(--card-border); }
 :root[data-theme="light"] .panel-tab.active { color: #ffffff; }
 :root[data-theme="light"] .panel-tab.active .panel-tab-count { color: #ffffff; }
@@ -2773,7 +2767,7 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
    which on the light palette is dark-on-dark (#04263d on #4b5560, ~1.8:1) */
 :root[data-theme="light"] #feedback-button,
 :root[data-theme="light"] #about-button {
-  background: #ffffff; color: var(--accent); border: 1px solid var(--card-border);
+  background: var(--panel); color: var(--accent); border: 1px solid var(--card-border);
   box-shadow: 0 2px 6px rgba(23, 40, 60, 0.18);
 }
 :root[data-theme="light"] #walkthrough-button { background: #007bc2; color: #ffffff; }
@@ -2810,26 +2804,27 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
    text on white is unreadable (~1.5:1), so the yellow is the label's fill and
    the digits are dark */
 :root[data-theme="light"] #year-slider.var-active .ys-label {
-  background: #f2a900; color: #2b1a00; border-radius: 4px; padding: 1px 5px;
+  background: #ffb000; color: #2b1a00; border-radius: 4px; padding: 1px 5px;
 }
-/* selected-variable state: a deep gold (#f2a900) — the dark theme's yellow
+/* selected-variable state: marigold #ffb000 (2026-10-22; was a deep gold
+   #f2a900) — the dark theme's yellow
    family, but dark enough to hold contrast on white and on Voyager's pale water.
    (Betty, 2026-09-28: brown "doesn't glow like dark mode"; #facc15 "too yellow,
    bad contrast".) */
 :root[data-theme="light"] #year-slider.var-active .ys-fill {
-  background: #f2a900; box-shadow: 0 0 4px rgba(242, 169, 0, 0.4);
+  background: #ffb000; box-shadow: 0 0 4px rgba(255, 176, 0, 0.4);
 }
 :root[data-theme="light"] #year-slider.var-active .ys-range::-webkit-slider-thumb {
-  background: #f2a900; border-color: #ffffff;
-  box-shadow: 0 0 0 1px #a16207, 0 0 4px rgba(242, 169, 0, 0.45);
+  background: #ffb000; border-color: #ffffff;
+  box-shadow: 0 0 0 1px #7a4300, 0 0 4px rgba(255, 176, 0, 0.45);
 }
 :root[data-theme="light"] #year-slider.var-active .ys-range::-moz-range-thumb {
-  background: #f2a900; border-color: #ffffff;
-  box-shadow: 0 0 0 1px #a16207, 0 0 4px rgba(242, 169, 0, 0.45);
+  background: #ffb000; border-color: #ffffff;
+  box-shadow: 0 0 0 1px #7a4300, 0 0 4px rgba(255, 176, 0, 0.45);
 }
 /* highlighted station markers glow yellow on the pale map (class set in applyStyles) */
 :root[data-theme="light"] .mk-hi {
-  filter: drop-shadow(0 0 2px rgba(180, 110, 0, 0.45));   /* subtle — Betty: "not too glow" */
+  filter: drop-shadow(0 0 2px rgba(255, 176, 0, 0.45));   /* subtle — Betty: "not too glow" */
 }
 :root[data-theme="light"] .ys-reset { border: 1.5px solid var(--rule); color: var(--accent-d); }
 /* side panel: heavier section rule, toggle outline, row dividers, labels */
@@ -2852,27 +2847,24 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
 /* Hexagon Explorer layout (Betty, 2026-09-28: "use the grayish color of the hex
    white mode and the drop shadow"): a blue-grey page (--deep) with each working
    area as a white card — rounded, hairline border, soft shadow — instead of
-   white bars separated by rules. The map is framed as a card too, so the grey
-   ground shows around it; the side panel stays a full-height white column.
+   white bars separated by rules. The map has the same small gap as those bars and the same rounded corners,
+   with no line or shadow (Betty, 2026-12-09). The side panel stays a full-height
+   white column.
    Light theme only; dark keeps its full-bleed layout. */
 :root[data-theme="light"] {
-  --card-shadow: 0 1px 3px rgba(23, 40, 60, 0.14), 0 2px 8px rgba(23, 40, 60, 0.06);
+  --card-shadow: 0 2px 4px rgba(23, 40, 60, 0.16), 0 6px 18px rgba(23, 40, 60, 0.16);
 }
 :root[data-theme="light"] .cc-header { background: var(--deep); border-bottom: 1px solid var(--border); }
-:root[data-theme="light"] .search-bar { background: var(--deep); border-bottom: none; padding: 12px 16px 8px; }
+:root[data-theme="light"] .search-bar { background: var(--deep); border-bottom: none; padding: 10px 12px 8px; }
 :root[data-theme="light"] .search-input { box-shadow: var(--card-shadow); }
-:root[data-theme="light"] .clear-btn { background: #ffffff; box-shadow: var(--card-shadow); }
+:root[data-theme="light"] .clear-btn { background: var(--panel); box-shadow: var(--card-shadow); }
 :root[data-theme="light"] .search-banner,
 :root[data-theme="light"] .year-slider {
-  margin: 0 16px 8px; border: 1px solid var(--card-border); border-radius: 10px;
-  background: #ffffff; box-shadow: var(--card-shadow);
+  margin: 0 12px 8px; border: 1px solid var(--card-border); border-radius: 10px;
+  background: var(--panel); box-shadow: var(--card-shadow);
 }
 :root[data-theme="light"] .search-banner { padding: 8px 14px; }
 :root[data-theme="light"] .year-slider { padding: 8px 14px; }
-:root[data-theme="light"] .map-wrapper {
-  margin: 0 16px 16px; border: 1px solid var(--card-border); border-radius: 10px;
-  overflow: hidden; box-shadow: var(--card-shadow);
-}
 /* the side panel stays full-height and flush right, not a floating card
    (Betty, 2026-09-28: the card "shrunk" it) */
 :root[data-theme="light"] #side-panel { box-shadow: -2px 0 8px rgba(23, 40, 60, 0.06); }
@@ -2897,3 +2889,257 @@ a.spinfo-full-link:hover { background: rgba(var(--accent-rgb), 0.08); }
    pushed the newly opened list up past it. The panel only ever grows below
    what was clicked, so anchoring has nothing to protect here. */
 #side-panel { overflow-anchor: none; }
+
+/* ============================================
+   VARIABLE DETAIL PANEL (Betty, 2026-10-22)
+   The no-station panel (showVariablePanel) and the station-open view
+   (speciesStationInfoHtml) share these. Type and spacing carry the
+   structure; the dataset box (.vd-src) is the panel's only outline, and
+   reaches into the panel's side padding rather than sitting tight inside
+   it ("can be expanded on side to use up unnecessary empty space").
+   ============================================ */
+/* Every panel header (variable, station, region) shares this: a quiet text
+   back link, then the gold label + name in .panel-station-id. The boxed
+   Space Mono back button and cyan Space Mono title were the pre-redesign
+   look (Betty, 2026-10-22: station header "can be updated to fit current
+   aesthetic"). */
+.panel-header .panel-back-btn {
+  border: none; background: none; padding: 0; margin-bottom: 24px;
+  font-family: 'Station Sans', sans-serif; font-weight: 500; font-size: 12.5px;
+  color: var(--muted);
+}
+.panel-header .panel-back-btn:hover { background: none; color: var(--accent); }
+.panel-header .panel-station-id {
+  font-family: 'Station Sans', sans-serif; font-weight: 600; letter-spacing: -0.2px;
+  color: var(--text); font-size: 22px;
+}
+.panel-header .panel-coords { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted-2); margin-top: 6px; }
+.panel-header-flush .panel-coords { font-family: 'Station Sans', sans-serif; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.vd-code {
+  font: 700 12px 'Space Mono', monospace; letter-spacing: 0.5px;
+  color: var(--accent2); margin-bottom: 6px; overflow-wrap: anywhere;
+}
+.vd-eyebrow {
+  font: 600 10.5px 'Station Sans', sans-serif; letter-spacing: 1.4px;
+  text-transform: uppercase; color: var(--accent2); margin-bottom: 6px;
+}
+.vd-title { font: 600 22px/1.25 'Station Sans', sans-serif; color: var(--text); letter-spacing: -0.2px; }
+.spinfo.vd .vd-title { font-size: 20px; }
+.spinfo.vd { margin: 18px 4px 20px; }
+.vd-unit {
+  font: 400 13px 'Space Mono', monospace; color: var(--muted-2);
+  margin-left: 8px; letter-spacing: 0; white-space: nowrap;
+}
+.panel-info-block.vd { line-height: 1.5; padding: 0 4px; }
+.vd-desc { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 10px 0 0; }
+.panel-info-block.vd > .vd-desc:first-child { margin-top: 2px; }
+a.vd-worms { display: inline-block; margin-top: 6px; font-size: 12.5px; }
+.vd-stat { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; }
+.vd-num { font: 600 40px/1 'Station Sans', sans-serif; color: var(--accent); letter-spacing: -1px; }
+.vd-num-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.vd-hint { font-size: 12.5px; line-height: 1.5; color: var(--muted-2); margin: 8px 0 0; }
+.vd-note { font-size: 11.5px; line-height: 1.55; color: var(--muted); margin: 8px 0 0; }
+.vd-years { margin-top: 2px; }
+.vd-src {
+  margin: 26px -10px 0; padding: 18px 18px 16px; border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.06); border: 1px solid rgba(var(--accent-rgb), 0.18);
+  line-height: 1.5;
+}
+.vd-src .vd-eyebrow { margin-bottom: 0; }
+.vd-src-name { font: 600 15px/1.35 'Station Sans', sans-serif; color: var(--text); margin-top: 6px; }
+.vd-src-desc {
+  font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 6px 0 0;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+a.vd-dl {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  background: var(--accent); color: var(--panel) !important; text-decoration: none !important;
+  font: 600 13px 'Station Sans', sans-serif; padding: 9px 14px; border-radius: 5px;
+}
+a.vd-dl:hover { background: var(--text); }
+a.vd-about {
+  display: table; margin-top: 12px; font: 500 13px 'Station Sans', sans-serif;
+  color: var(--accent) !important; text-decoration: none !important;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.4); padding-bottom: 1px;
+}
+a.vd-about:hover { border-bottom-color: var(--accent); }
+:root[data-theme="light"] .vd-src { background: #f3f8fc; border-color: var(--card-border); }
+.panel-header.panel-header-flush { padding-bottom: 0; }
+.panel-header .panel-coords:empty, .panel-header .panel-depth-summary:empty { display: none; }
+.panel-info-block.vd > :first-child { margin-top: 0; }
+:root[data-theme="light"] .panel-header .panel-back-btn { border: none; background: none; box-shadow: none; font-weight: 500; }
+@media (max-width: 480px) {
+  .panel-header .panel-station-id, .vd-title { font-size: 19px; }
+}
+.panel-coords-text { font-family: 'Station Sans', sans-serif; font-size: 13px; color: var(--muted); }
+/* the pooled-regions table lines up with the dataset box under it */
+.panel-info-block.vd > .spinfo-note.region-card { margin: 22px -10px 0; }
+.region-card .pooled-links { margin: 12px 0 0; }
+/* the small gold "eDNA" after an eDNA taxon's name (see isEdnaTaxon) */
+.edna-tag { margin-left: 6px; font-weight: 500; font-size: .78em; font-style: normal; letter-spacing: .3px; color: var(--accent2); }
+.vd-keep-case { text-transform: none; letter-spacing: 0.4px; }
+
+/* ============================================
+   LIGHT MODE CONTRAST (Betty, 2026-10-22)
+   Every pairing already passed 4.5:1, but the page read washed out: white
+   panel on white page, faint dividers, small mid-grey text, and dark-on-light
+   text reading thinner than light-on-dark. Chosen from mockups on localhost:
+   darker greys, a grey-blue ground so the white cards stand out, small body
+   text one weight heavier, and a grey-blue variable/station panel whose white
+   card is the dataset box. Text sizes unchanged (larger "too big").
+   ============================================ */
+:root[data-theme="light"] {
+  --muted: #39434f;        /* was #4b5560 */
+  --muted-2: #444f5c;      /* was #5a6675 */
+  --deep: #e9ebee;         /* page ground, a soft grey; boxes are #f8f9fa, not stark white (2026-12-09) */
+  --border: #bcc7d3;       /* was #cfd8e2 */
+  --rule: #a9b6c4;         /* was #b8c4d0 */
+  --card-border: rgba(150, 164, 182, 0.9);
+}
+:root[data-theme="light"] #side-panel { border-left: 1px solid var(--rule); box-shadow: -3px 0 10px rgba(23, 40, 60, 0.07); }
+:root[data-theme="light"] .year-slider, :root[data-theme="light"] .search-input { box-shadow: 0 1px 3px rgba(23, 40, 60, 0.10); }
+:root[data-theme="light"] .search-input::placeholder { color: #57626f; }
+/* category list */
+:root[data-theme="light"] .inventory-subtitle { color: #2c3642; }
+:root[data-theme="light"] .inventory-view-tabs { background: #e3e6ea; }
+:root[data-theme="light"] .inventory-view-tab { color: #26303b; }
+:root[data-theme="light"] .inventory-label, :root[data-theme="light"] .inventory-subitem-name { color: #0b1a30; }
+:root[data-theme="light"] .inventory-row { border-bottom-color: #c3cdd8; }
+:root[data-theme="light"] .inventory-count { background: #cddff0; color: #00395a; }
+:root[data-theme="light"] .inventory-arrow { color: #1f2a36; }
+:root[data-theme="light"] .inventory-subitem-meta,
+:root[data-theme="light"] .inventory-family-method { font-size: 11.5px; color: #2c3642; }
+:root[data-theme="light"] .inventory-subcategory-header { color: #9e5f00; }
+:root[data-theme="light"] .data-link-desc { color: #2c3642; }
+/* the open category's list on a soft tint joined to its header ("less just white") */
+:root[data-theme="light"] .inventory-row-open { border-radius: 8px 8px 0 0; }
+:root[data-theme="light"] .inventory-row-open + .inventory-sublist {
+  background: #f1f5f9; border-radius: 0 0 8px 8px; margin-bottom: 8px; padding-bottom: 6px;
+  border: 1px solid #dbe3ec; border-top: none;
+}
+:root[data-theme="light"] .inventory-row-open + .inventory-sublist .inventory-subitem:hover { background: #e3ecf5; }
+/* variable / station / region panel */
+:root[data-theme="light"] .vd-desc, :root[data-theme="light"] .vd-hint, :root[data-theme="light"] .vd-src-desc { color: #2c3642; }
+:root[data-theme="light"] .vd-eyebrow, :root[data-theme="light"] .vd-code { color: #9e5f00; }
+:root[data-theme="light"] .vd-src { background: var(--panel); border-color: var(--rule); box-shadow: 0 1px 3px rgba(23, 40, 60, 0.08); }
+/* the panel turns grey-blue once a variable, station or region is open; the
+   home category list stays white ("category list not need to be grey-blue").
+   #panel-empty is shown and hidden by an inline display style. */
+:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]),
+:root[data-theme="light"] #side-panel:has(#panel-empty[style*="display: none"]) > .panel { background: #eef0f3; }
+/* dark-on-light reads thinner than light-on-dark: small body text one step heavier */
+:root[data-theme="light"] .vd-desc, :root[data-theme="light"] .vd-hint, :root[data-theme="light"] .vd-src-desc,
+:root[data-theme="light"] .vd-num-label, :root[data-theme="light"] .spinfo-note-years,
+:root[data-theme="light"] .inventory-subtitle, :root[data-theme="light"] .inventory-subitem-meta,
+:root[data-theme="light"] .inventory-family-method, :root[data-theme="light"] .data-link-desc,
+:root[data-theme="light"] .panel-back-btn, :root[data-theme="light"] .search-banner { font-weight: 500; }
+:root[data-theme="light"] .vd-title, :root[data-theme="light"] .panel-station-id { font-weight: 700; }
+/* search bar in Inter, medium weight, instead of thin Space Mono (both themes) */
+.search-input { font-family: 'Station Sans', sans-serif; font-weight: 500; letter-spacing: 0; }
+.search-input::placeholder { font-family: 'Station Sans', sans-serif; font-weight: 400; }
+:root[data-theme="light"] .search-input { color: #0b1a30; }
+/* the gold years on the grey-blue panel fell to 4.3:1 at #a16207 */
+:root[data-theme="light"] .spinfo-note-years-year { color: #9e5f00; }
+/* search banner, light mode: it read faint from a distance (Betty,
+   2026-10-22) — the dataset-coloured name, the accent-blue highlights and the
+   gold note were each mid-tone on white. Body text navy, the highlights a
+   deep blue, the variable name its dataset hue but much darker, the note a
+   dark gold; slightly larger */
+:root[data-theme="light"] .search-banner { font-size: 12.5px; letter-spacing: 0.2px; color: #0b1a30; }
+:root[data-theme="light"] .search-banner b { color: #003a5c; font-weight: 700; }
+:root[data-theme="light"] .search-banner > b:first-child { filter: none; }   /* bannerInk() in app.js darkens it just enough */
+:root[data-theme="light"] .search-banner .banner-note { color: #2c3642; }
+:root[data-theme="light"] .search-banner .banner-note.species-specific { color: #a86400; font-weight: 700; }   /* gold that still reads gold, 4.7:1 */
+/* the eDNA tag looked bold on the dark ocean and thin on white at the same
+   weight (Betty, 2026-10-22): one step heavier and a darker gold in light mode */
+:root[data-theme="light"] .edna-tag { font-weight: 700; color: #9e5f00; }
+/* the regions table and the dataset box pulled back a little from the panel
+   edges (Betty, 2026-10-22: "shrink these boxes a little more empty space");
+   was -10px, reaching into the panel's padding */
+.vd-src, .panel-info-block.vd > .spinfo-note.region-card { margin-left: -2px; margin-right: -2px; }
+/* light-mode gold text (labels, years, eDNA tag, section headers) brightened
+   from #855104, which read brown ("the yellow in light mode too dark", Betty,
+   2026-10-22); #9e5f00 is the brightest gold still at 4.5:1 on the grey-blue panel */
+/* section labels inside an open list ("ZOOPLANKTON", "PHYLLOSOMA ...") read
+   faint at 10px (Betty, 2026-10-22: "blends in"): larger and heavier (a
+   marigold mark beside them was tried and dropped) */
+:root[data-theme="light"] .inventory-subcategory-header {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.1px; color: #9a5c00;
+}
+:root[data-theme="light"] .vd-eyebrow { font-weight: 800; font-size: 11px; color: #9a5c00; }
+/* A-Z jump: a letter dropdown (see jumpNav in app.js); replaces the keypad */
+.inventory-jumpnav { display: flex; align-items: center; gap: 10px; padding: 8px 4px 10px; flex-wrap: wrap; position: relative; }
+.inventory-jumpnav-label, .inventory-jumpnav-count { font: 500 12.5px 'Station Sans', sans-serif; color: var(--muted); }
+.jump-btn, .jump-grid button { font: 700 13px 'Station Sans', sans-serif; color: var(--text); cursor: pointer; }
+.jump-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; }
+.jump-grid {
+  position: absolute; top: 100%; left: 0; z-index: 20; display: grid; grid-template-columns: repeat(7, 32px); gap: 3px;
+  padding: 8px; background: var(--deep); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+.jump-grid[hidden] { display: none; }
+.jump-grid button { background: none; border: 0; border-radius: 5px; height: 30px; }
+.jump-grid button:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); }
+.jump-grid button[aria-pressed="true"] { background: var(--accent); color: var(--deep); }
+.jump-grid button:disabled { opacity: 0.3; cursor: default; }
+:root[data-theme="light"] .jump-btn { background: var(--panel); border-color: var(--rule); }
+:root[data-theme="light"] .jump-grid { background: var(--panel); border-color: var(--rule); box-shadow: 0 8px 22px rgba(23, 40, 60, 0.22); }
+:root[data-theme="light"] .jump-grid button[aria-pressed="true"] { color: #ffffff; }
+/* section labels in light mode: deep blue instead of gold. Every gold that
+   holds contrast on white reads mustard/brown, every brighter one is faint
+   (Betty, 2026-10-22: "the mustard color hard to read"); the panel's gold
+   eyebrow at the top stays gold */
+:root[data-theme="light"] .inventory-subcategory-header { color: #00507e; }
+/* the foldable section labels (Phytoplankton's groups) are <button>s, which
+   take the browser's Arial rather than the page's Inter, so at weight 800
+   they rendered much thicker than every other label (Betty, 2026-10-22:
+   "why only bold here ... too thick"): same font everywhere, and 700 */
+.inventory-subcategory-header, button.inventory-subcategory-header { font-family: 'Station Sans', sans-serif; }
+:root[data-theme="light"] .inventory-subcategory-header { font-weight: 700; }
+/* section labels, final (Betty, 2026-10-22): back to gold, the brightest
+   that still reads on the list tint (#a16207, 4.5:1), at 600 so they aren't
+   the one bold line in a list of regular-weight names (chosen from mockups
+   over amber, deep gold, old gold and the interim deep blue) */
+:root[data-theme="light"] .inventory-subcategory-header { color: #a16207; font-weight: 600; }
+/* phytoplankton community / group totals: region rows, metadata tables, map popup */
+.phyto-meta-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.phyto-meta-note { font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; }
+.phyto-meta-open { display: flex; justify-content: space-between; gap: 10px; width: 100%; margin-top: 6px; text-align: left;
+  font: inherit; font-size: 13px; color: var(--text); background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+.phyto-meta-open:hover { border-color: var(--accent); }
+.phyto-meta-box .phyto-meta-source { margin-top: 8px; }
+.phyto-meta-source a { color: var(--accent); }
+.vd-src.desc-open .vd-src-desc { display: block; overflow: visible; }
+.vd-src-desc { cursor: pointer; }
+.vd-more { display: block; font: 600 12px 'Station Sans', sans-serif; color: var(--accent); background: none; border: 0; padding: 4px 0 0; cursor: pointer; }
+.phyto-regions { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+.phyto-region { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: baseline; text-align: left;
+  font: inherit; font-size: 13px; color: var(--text); background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+.phyto-region small { color: var(--muted); white-space: nowrap; }
+.phyto-region:hover, .phyto-region.on { border-color: var(--accent); }
+.phyto-region.on { box-shadow: inset 0 0 0 1px var(--accent); }
+.phyto-meta-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.phyto-meta-tab { font: inherit; font-size: 12.5px; color: var(--text); background: transparent; border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.phyto-meta-tab.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.phyto-meta-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.phyto-meta-table th, .phyto-meta-table td { text-align: left; vertical-align: top; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--border); }
+.phyto-meta-source { color: var(--muted); font-size: 12px; }
+.phyto-popup-codes { font-variant-numeric: tabular-nums; }
+.dd-note { padding: 2px 14px 8px 30px; font-size: 12px; color: var(--muted); }
+
+:root[data-theme="light"] .map-wrapper { margin: 0 12px 12px; border-radius: 10px; overflow: hidden; box-shadow: var(--card-shadow); }
+/* the line under a name in a category list sits back, so the names read first
+   (Betty, 2026-12-09) */
+:root[data-theme="light"] .inventory-subitem-meta,
+:root[data-theme="light"] .inventory-family-method { color: #647080; font-weight: 400; }
+/* the row itself reaches left, so its hover box has the same margin on both
+   sides; the extra padding keeps the text where it was (Betty, 2026-12-09).
+   22px = the list's 30px left padding less its 8px right */
+.inventory-sublist .inventory-subitem { margin-left: -22px; padding-left: 32px; transition: none; }
+.inventory-sublist .inventory-sublinks .inventory-subitem { margin-left: 0; padding-left: 10px; }
+
+/* group headers inside a category list: bigger, bolder, darker (Betty, 2026-12-09) */
+.inventory-subcategory-header { font-weight: 800; }
+:root[data-theme="light"] .inventory-subcategory-header { color: #b45309; font-weight: 800; }

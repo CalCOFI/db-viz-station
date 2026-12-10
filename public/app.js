@@ -2927,7 +2927,15 @@ const FAMILY_CATEGORY = {
   'Oxygen': 'Physical Oceanography',
   'Spiciness': 'Physical Oceanography', 'Mixed-Layer Depth': 'Physical Oceanography',
 };
+// Seabirds and marine mammals are two categories here (Betty, 2026-12-09),
+// though the datasets and the release carry them as one; the two sea turtles
+// go with the mammals.
 function categoryOf(v) {
+  const c = datasetCategoryOf(v);
+  if (c !== 'Seabirds & Marine Mammals') return c;
+  return birdMammalGroup(v) === 'Seabirds' ? 'Seabirds' : 'Marine Mammals & Turtles';
+}
+function datasetCategoryOf(v) {
   if (v.dataset_key === 'swfsc_ichthyo' && ['small_plankton_biomass', 'total_plankton_biomass'].includes(v.display_name)) return 'Zooplankton';
   const kg = contentKeywordGroup(v);
   if (kg) return kg;
@@ -2941,7 +2949,7 @@ function categoryOf(v) {
 }
 const CATEGORY_ORDER = ['Physical Oceanography', 'Nutrients & Chemistry', 'Productivity & Pigments',
   'Carbonate System', 'Meteorology & Sea State', 'Phytoplankton', 'Picoplankton & Bacteria', 'Zooplankton',
-  'Euphausiids (Krill)', 'Seabirds & Marine Mammals', 'Mesopelagic Fish', 'Fish Eggs & Larvae',
+  'Euphausiids (Krill)', 'Seabirds', 'Marine Mammals & Turtles', 'Mesopelagic Fish', 'Fish Eggs & Larvae',
   // the release tags calcofi_2022-edna with this category, but it was missing
   // here, so its 19 variables showed under By Dataset and were dropped from
   // By Category (1,885 vs 1,904 variables; Betty, 2026-10-22). Order and icon
@@ -2961,7 +2969,8 @@ const CATEGORY_ICON = {
   'Euphausiids (Krill)': 'cat-krill',
   'Fish Eggs & Larvae': 'cat-ichthyo',
   'Mesopelagic Fish': 'cat-fish',
-  'Seabirds & Marine Mammals': 'cat-birds-mammals',
+  'Seabirds': 'cat-birds-mammals',
+  'Marine Mammals & Turtles': 'cat-whale',
   'Genomics & eDNA': 'cat-genomics',
 };
 function catLabel(c) { return CATEGORY_ICON[c] ? `<i class="cc-i cc-i-${CATEGORY_ICON[c]} cat-icon" aria-hidden="true"></i> ${c}` : c; }
@@ -3515,8 +3524,7 @@ function descriptionFor(v, label) {
   }
   return '';
 }
-// Splits "Seabirds & Marine Mammals" into subgroups the same way Zooplankton
-// splits by source dataset — classified by genus (from the scientific
+// Tells seabirds, marine mammals and sea turtles apart — classified by genus (from the scientific
 // name), falling back to a common-name keyword match for the handful of
 // "(species group)" placeholder entries with no binomial. Verified against
 // the real dataset: 113 birds, 32 mammals, 2 reptiles.
@@ -3584,7 +3592,7 @@ const LOOSE_GROUPERS = {
     // ~300 taxa: each section stays folded until its header is clicked; the
     // totals stay open as the summary (2026-09-28)
     foldable: true, openByDefault: ['Group totals'], headerless: 'Community' },
-  'Seabirds & Marine Mammals': { order: ['Seabirds', 'Marine Mammals', 'Sea Turtles'], group: birdMammalGroup },
+  'Marine Mammals & Turtles': { order: ['Marine Mammals', 'Sea Turtles'], group: birdMammalGroup },
   'Fish Eggs & Larvae': {
     order: ['CUFES (Underway Egg Counts)', 'Ichthyoplankton (Fish Eggs & Larvae)'],
     group: fishEggsGroup },

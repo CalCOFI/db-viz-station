@@ -3904,7 +3904,7 @@ const MAP_INK = {
     // stations should just be not there, maybe just outline no fill")
     // marigold #ffb000 (was #f2a900): brighter, nearer dark mode's glow, chosen
     // over amber, mustard and a navy-rimmed gold from mockups (Betty, 2026-10-22)
-    dimFillOp: 0, dimOp: 0.45, dimStroke: '#5a6675', hiStroke: '#7a4300', hiFill: '#ffb000', weight: 1, op: 0.75,
+    dimFillOp: 0, dimOp: 0.45, dimStroke: '#5a6675', hiStroke: '#7a4300', hiFill: '#ffb000', weight: 2.25, op: 1,
     hiWeight: 1.5, hiOp: 0.85, absentOp: 0.3,
     // pooled regions on pale water (Betty, 2026-09-28: "looks bad in white mode"):
     // the dark theme's pale-yellow fill turned lime and its dark-grey "no data"
@@ -3930,7 +3930,7 @@ function baseStyle(s, dim = false) {
   const nd = s.n_datasets || 0, has = nd > 0, k = mapInk();
   return {
     radius: has ? 3.5 + Math.sqrt(nd) * 1.9 : 3,
-    weight: k.weight, color: dim && k.dimStroke || (has ? k.stroke : k.noStroke),
+    weight: dim ? 1 : k.weight, color: dim && k.dimStroke || (has ? k.stroke : k.noStroke),
     fillColor: has ? k.fill : k.noFill,
     fillOpacity: dim ? k.dimFillOp : (has ? k.fillOp : 0.35),
     opacity: dim ? k.dimOp : k.op

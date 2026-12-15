@@ -123,15 +123,22 @@ GROUP BY 1, 2;
 -- dataset label. The common-name fallback is title-cased ("heterotrophic
 -- bacteria" -> "Heterotrophic Bacteria", the source CSV's own column header);
 -- a scientific name is left as written. The source's own species list
--- (src_order.source_name) comes before ds_scientific_name: phytoplankton 232's
--- ds_scientific_name is "Other", while its species list names it Danasphaera
--- indica, so the row listed as "Other" and resolved to no data (2026-10-22).
+-- (src_order.source_name) comes before the dataset_taxon labels: on v2026.12.08
+-- phytoplankton 232 has no ds_scientific_name and ds_common_name "other", while
+-- its species list names it Danasphaera indica, so without source_name the row
+-- listed as "Other" and resolved to no data (2026-10-22).
 --
--- taxon_key is emitted ONLY for these name-less rows: app.js's download resolves
--- a taxon to its obs.taxon_key by matching taxon.scientific_name, which is NULL
--- here, so without the key a CSV of "Heterotrophic Bacteria" came back empty.
--- Authority rows keep NULL so the Hydrozoa/Salpida name-collapse (see the
--- DISTINCT note) is not split into duplicate variable_ids.
+-- taxon_key is emitted for a taxon with no WoRMS id, the rule
+-- build_stations.sql and build_regions.sql key their coverage rows by, so the
+-- variable and its coverage meet in app.js's taxonCovId(). That is these
+-- name-less rows, whose download would otherwise come back empty (app.js
+-- resolves a taxon to its obs.taxon_key by taxon.scientific_name, NULL here),
+-- and the ITIS-keyed taxa: farallon_bird-mammal's Larus brachyrhynchus
+-- (itis:1192602) and Hydrobates leucorhous chapmani (itis:1255264) on
+-- v2026.12.08. When the key was emitted only `WHEN t.scientific_name IS NULL`,
+-- those two had coverage rows no variable could reach and showed the whole
+-- dataset's 115 stations. A WoRMS-keyed row keeps NULL, so the Hydrozoa/Salpida
+-- name-collapse (see the DISTINCT note) is not split into duplicate variable_ids.
 --
 -- Which dataset-local classes the portal lists is an ALLOWLIST (2026-10-07,
 -- Betty), not a blocklist: a blocklist lets any class a future release adds slip
@@ -159,9 +166,9 @@ FROM (
   SELECT dt.dataset_key,
          coalesce(t.scientific_name, so.source_name, dt.ds_scientific_name,
                   array_to_string(list_transform(string_split(trim(dt.ds_common_name), ' '),
-                                                 w -> upper(w[1]) || w[2:]), ' ')) AS scientific_name,
+                                                 lambda w: upper(w[1]) || w[2:]), ' ')) AS scientific_name,
          CAST(t.worms_id AS VARCHAR) AS aphia_id, t.rank, t.common_name,
-         CASE WHEN t.scientific_name IS NULL THEN dt.taxon_key END AS taxon_key,
+         CASE WHEN t.worms_id IS NULL THEN dt.taxon_key END AS taxon_key,
          so.source_order, tg.taxon_group, so.source_name
   FROM __TBL:dataset_taxon__ dt
   JOIN __TBL:taxon__ t USING (taxon_key)
@@ -173,7 +180,7 @@ FROM (
 )
 WHERE scientific_name IS NOT NULL
 -- GROUP BY replaces the old SELECT DISTINCT over these same five columns (plus
--- taxon_key, NULL for every authority row), so the row set is unchanged for
+-- taxon_key, NULL for every WoRMS-keyed row), so the row set is unchanged for
 -- them; it only lets the aggregates span the provider rows a taxon fans out to
 -- (see the DISTINCT note above)
 GROUP BY dataset_key, scientific_name, aphia_id, rank, common_name, taxon_key;

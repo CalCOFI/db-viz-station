@@ -9,7 +9,7 @@ collected at each station of the survey grid. Everything ships from `public/`: n
 server, no bundler, no npm install, no build step for the app itself. Deployed to
 GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
-The parent `/Users/bbest/Github/CLAUDE.md` describes R-package conventions; this repo
+The user-level `~/.claude/CLAUDE.md` describes R-package conventions; this repo
 has no R package. Only its general style guidance (2-space indent, snake_case,
 lowercase comments) is relevant, and only to the Python/SQL scripts.
 
@@ -147,12 +147,16 @@ pipeline. They write to a bare `data/` path, are not run by CI, and their output
 (keywords, science concepts, source URLs) that `build_vars.sql` LEFT-JOINs onto the
 DB-authoritative spine. Don't extend the Python scripts; extend the SQL ones.
 
-## Front-end architecture (`public/app.js`, ~3900 lines)
+## Front-end architecture (`public/app.js`, ~5800 lines)
 
 One file, plain script tag, everything at global scope. `index.html` wires ~22 inline
 `onclick`/`onsubmit` handlers, so any function called from markup must stay a top-level
 `function` declaration — no modules, no IIFE wrapper, no bundler. Leaflet and JSZip load
 from CDN; DuckDB-WASM is `import()`ed lazily only when someone downloads observations.
+
+The brand head in `public/index.html` (favicons through `theme.js`) is the verbatim block
+from `calcofi.io/brand/v2/head.html` and the page opens light; the weekly
+`CalCOFI.github.io/scripts/check_brand.py` checks both, so re-paste the block, never edit it.
 
 ### Data model
 
@@ -166,16 +170,19 @@ from CDN; DuckDB-WASM is `import()`ed lazily only when someone downloads observa
 - **`variables.json`** — ~2100 rows, `variable_type` of `measurement_type` (~200) or
   `taxon` (~1900), keyed by `variable_id` = `dataset_key::name`.
 - **`taxon_coverage.json`** — per-(grid_key, taxon) coverage, split out precisely so the
-  taxon dimension doesn't bloat `stations.json`. Joined by `aphia_id` (WoRMS), **not**
-  scientific name: several taxa share a name across distinct `taxon_key`s, so a
+  taxon dimension doesn't bloat `stations.json`. Joined by `aphia_id` (WoRMS), or by
+  `taxon_key` for a taxon with no WoRMS id (every row carries one of the two;
+  `taxonCovId()` builds the key and `variables.json` carries the same `taxon_key`),
+  **not** scientific name: several taxa share a name across distinct `taxon_key`s, so a
   name-based join silently merges different taxa.
 
 ### Two layers worth knowing before editing
 
 **`stationsForVar(v)` is the single source of truth** for which stations a variable was
-collected at — the map highlight, the search banner count, and the panel's "Collected at
-N stations" all call it, so they can't drift. It resolves per-taxon coverage first (by
-`aphia_id`, then by normalized name), and falls back to whole-dataset coverage. Both
+collected at — the map highlight, the search banner count, and the panel's station
+count all call it, so they can't drift. It resolves per-taxon coverage first (by
+`aphia_id` or, without one, `taxon_key`; then by normalized name), and falls back to
+whole-dataset coverage. Both
 paths honor the year slider since `taxon_coverage.json` gained per-year bins;
 `stationsForVarIsYearAware(v)` still guards the case where a taxon's rows carry no
 `years` at all, and callers must not print a year range next to a count it returns false
@@ -199,9 +206,10 @@ marker position. Data never follows the marker: it is keyed by `grid_key` /
 `Math.round()`: the SCCOOS one-cell lines (93.4, 86.8) round onto 93.3 and 86.7.
 
 **`public/data/*.json` has one writer: `refresh.yml`.** Never commit a regenerated copy
-from a laptop to land a build-script change. The data contract is unconditional
-(`PENDING` was deleted 2026-10-04, db-viz-station#21); a PR whose build scripts add a key
-the committed json lacks must bring back that all-or-none table from git history. Verify a
+from a laptop to land a build-script change. A PR whose build scripts add a key the
+committed json lacks lists it in `check_data_contract.py`'s all-or-none `PENDING` table
+(deleted 2026-10-04, db-viz-station#21; back for `taxon_key`, db-viz-station#25); delete
+the table once a refresh has regenerated the files, so the contract is unconditional again. Verify a
 script change by building into a scratch copy of the repo (`resolve_release.py`, then
 `duckdb -c ".read build/build_vars.sql"`) and diffing, never in `public/data/`.
 

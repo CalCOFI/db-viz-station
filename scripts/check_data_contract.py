@@ -37,18 +37,20 @@ CONTRACT = {
     },
     # source_order / taxon_group / source_names: the source's own list order,
     # functional group and names, which the phytoplankton browse list sorts,
-    # groups and labels on (null for most rows, but the column must exist)
+    # groups and labels on (null for most rows, but the column must exist).
+    # taxon_key: the key of a taxon with no WoRMS id, which is what its coverage
+    # is filed under (app.js taxonCovId) and what its download filters obs by
     "variables.json": {
         "keys": {"variable_id", "dataset_key", "variable_type", "name",
                  "display_name", "aphia_id", "source_order", "taxon_group",
-                 "source_names"},
+                 "source_names", "taxon_key"},
         "optional": False,
     },
-    # indexed as dataset_key + '::' + aphia_id (or 'tk:' + taxon_key for a taxon
-    # with no WoRMS id — a column the files carry from the 2026-10-22 build on),
-    # with `years` feeding the year slider
+    # indexed by app.js taxonCovId(): dataset_key + '::' + aphia_id, or
+    # dataset_key + '::tk:' + taxon_key for a taxon with no WoRMS id (every row
+    # carries one of the two, see EITHER_KEY), with `years` feeding the year slider
     "taxon_coverage.json.gz": {
-        "keys": {"dataset_key", "grid_key", "aphia_id", "years"},
+        "keys": {"dataset_key", "grid_key", "aphia_id", "taxon_key", "years"},
         "optional": True,
     },
     # sample_types drives isRegionPooled() in app.js — without it a region-pooled
@@ -95,21 +97,46 @@ NESTED = {
         # n_samples / sample_years are regionStats()'s denominator
         ("datasets", {"dataset_key", "n_obs", "n_obs_undated", "n_samples",
                       "sample_years", "years"}),
-        # app.js: REGION_TAXA[t.dataset_key + '::' + t.aphia_id]; sum_value is what
-        # marks the presence build (DS_REGION_PRESENCE) and feeds the mean cells/L
-        ("taxa", {"dataset_key", "aphia_id", "n_obs", "n_obs_undated", "sum_value",
-                  "years"}),
+        # app.js: REGION_TAXA[t.dataset_key + '::' + taxonCovId(t)], which is the
+        # aphia_id, or 'tk:' + taxon_key for a taxon with no WoRMS id; sum_value is
+        # what marks the presence build (DS_REGION_PRESENCE) and feeds the mean
+        # cells/100 mL
+        ("taxa", {"dataset_key", "aphia_id", "taxon_key", "n_obs", "n_obs_undated",
+                  "sum_value", "years"}),
         # app.js: REGION_TAXA[g.dataset_key + '::group:' + g.taxon_group]
         ("groups", {"dataset_key", "taxon_group", "n_obs", "sum_value", "years"}),
     ],
 }
 
-# There is no PENDING table any more: it let the committed files lack the keys
-# #16's build scripts added until refresh.yml regenerated them, and it did
-# (variables.json and regions.json carry every key on v2026.10.01's refresh), so
-# it was deleted 2026-10-04 (db-viz-station#21) and the contract is unconditional.
-# If a PR adds a key the committed json cannot carry until the next refresh,
-# reintroduce the all-or-none pattern from git history rather than loosening a key.
+# Rows the app files under one of two keys: a null `aphia_id` is the
+# 'undefined' bug only when there is no `taxon_key` to fall back to (app.js
+# taxonCovId). Checked on every row, with or without the taxon_key column: a
+# file built before the column has an aphia_id on every row.
+EITHER_KEY = {
+    "taxon_coverage.json.gz": ("aphia_id", "taxon_key"),
+}
+
+# Keys the build scripts emit but the COMMITTED json does not carry yet.
+# public/data/*.json is CI-owned: refresh.yml is its only writer, so a PR that
+# changes a build script cannot ship the regenerated file. The contract above is
+# the full shape app.js indexes on; this table is the part of it the committed
+# files catch up to at the next refresh. All-or-none per file: while EVERY
+# pending key of a file is absent the check notes it (app.js degrades: a taxon
+# with no WoRMS id is not listed, or shows its dataset's whole coverage); a
+# file carrying SOME of them is half-built and fails.
+#
+# This is the table deleted 2026-10-04 (db-viz-station#21), brought back from
+# git history for `taxon_key` (db-viz-station#25: taxa with no WoRMS id). The
+# committed files were built on v2026.12.08 before the column existed. Once a
+# refresh.yml run has regenerated the three files, delete both tables again and
+# the contract is unconditional.
+PENDING = {
+    "variables.json": {"taxon_key"},
+    "taxon_coverage.json.gz": {"taxon_key"},
+}
+PENDING_NESTED = {
+    ("regions.json", "taxa"): {"taxon_key"},
+}
 
 # Cross-file referential checks: a key in one file that must resolve in another.
 # Catches the drift that column presence alone cannot — e.g. a coverage file
@@ -148,6 +175,13 @@ def main():
         loaded[name] = rows
         present = set(rows[0].keys())
         missing = spec["keys"] - present
+        pend = PENDING.get(name, set())
+        if pend and pend <= missing:
+            notes.append(
+                f"{name}: committed before {sorted(pend)} were built; the next "
+                f"refresh.yml run regenerates it (PENDING)"
+            )
+            missing -= pend
         if missing:
             errors.append(
                 f"{name}: missing {sorted(missing)} — present: {sorted(present)}"
@@ -156,6 +190,15 @@ def main():
         for key in spec["keys"] & present:
             if all(r.get(key) is None for r in rows):
                 errors.append(f"{name}: column '{key}' is null on all {len(rows)} rows")
+        # a row with neither of its two possible keys lands under 'undefined'
+        if name in EITHER_KEY:
+            a, b = EITHER_KEY[name]
+            n = sum(1 for r in rows if r.get(a) is None and not r.get(b))
+            if n:
+                errors.append(
+                    f"{name}: {n} row(s) have neither {a} nor {b}, which app.js "
+                    f"would index as the literal string 'undefined'"
+                )
 
     for name, specs in NESTED.items():
         rows = loaded.get(name)
@@ -163,6 +206,14 @@ def main():
             continue
         for col, keys in specs:
             entries = [e for r in rows for e in (r.get(col) or [])]
+            pend = PENDING_NESTED.get((name, col), set())
+            if entries and pend and not (pend & set(entries[0].keys())):
+                # all-or-none, as above: the file still awaits its regeneration
+                notes.append(
+                    f"{name}.{col}[]: committed before {sorted(pend)} were built; "
+                    f"the next refresh.yml run regenerates it (PENDING)"
+                )
+                keys = keys - pend
             if not entries:
                 # an empty nested array is legitimate (a region with no data yet),
                 # but ALL of them empty means the join in the build script found

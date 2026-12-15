@@ -7,7 +7,7 @@
 -- stale silently every time the integrated DB renamed a dataset (see #11, and
 -- c643cd2 which was a manual fix-up after three renames at once). app.js still
 -- owns label/realm/colour and category — genuine presentation choices with no
--- counterpart in the DB — but the official name and the "Open Dataset ↗" link
+-- counterpart in the DB — but the official name and the "Download Dataset" link
 -- now come from whatever the release actually contains, so a rename propagates
 -- on the next refresh instead of waiting for someone to spot a grey card.
 --
@@ -24,14 +24,14 @@
 
 INSTALL httpfs; LOAD httpfs;
 
--- A link fit to be the target of app.js's "Open Dataset ↗" button, else NULL.
+-- A link fit to be the target of app.js's "Download Dataset" button, else NULL.
 -- Two things disqualify a value, and both are in the release today:
 --   * it is not a URL at all — link_data_source is free text for some datasets
 --     ('BTEDB (Bongo Tow Euphausiid Database) export', 'SIO Pelagic
 --     Invertebrate Collection DB (CSV export)'), and a bare non-empty test puts
 --     that prose straight into an href;
 --   * it is a bulk download rather than a page — calcofi_bottle's
---     link_data_source is a 31 MB .zip, so a button labelled "Open Dataset"
+--     link_data_source is a 31 MB .zip, so a button labelled "Download Dataset"
 --     would start a 31 MB download instead of opening anything. Its
 --     link_calcofi_org is the actual landing page, which is what we want.
 CREATE TEMP MACRO page_link(u) AS

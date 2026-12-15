@@ -143,7 +143,7 @@ GROUP BY o.region_key, o.dataset_key, o.sample_key, 5, 6;
 -- in build_stations.sql for why aphia_id and not scientific_name or taxon_key.
 -- n_obs is now the number of SAMPLES the taxon was counted in (it was rows,
 -- zeros included); sum_value is the total counted across them, in the
--- measurement's own units (cells/L for phytoplankton).
+-- measurement's own units (cells/100 ml for phytoplankton).
 CREATE TEMP TABLE tax AS
 SELECT region_key, dataset_key, aphia_id, taxon_key,
        count(*) AS n_obs,
@@ -166,7 +166,8 @@ GROUP BY 1, 2, 3, 4;
 -- SUM rows, which the ingest drops (workflows phytoplankton Q03). Rebuilt from
 -- the taxa they reproduce Venrick's rows: on v2026.09.11 every one of the 20
 -- region x group totals below matches the sum of the source workbooks' SUM rows
--- (EDI knb-lter-cce.254.4, 1996-2022) to within 0.05%, a few cells/L of rounding.
+-- (EDI knb-lter-cce.254.4, 1996-2022) to within 0.05%, a few cells per 100 ml of
+-- rounding.
 --
 -- Rolled up to the COARSE group (the label before the comma: "diatom",
 -- "dinoflagellate", ...), not the fine one ("diatom, centric"): the release

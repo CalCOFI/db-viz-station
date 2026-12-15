@@ -1,5 +1,5 @@
 
-// ---- theme (brand/v2/theme.js sets <html data-theme>; dark is this app's default, see index.html) ----
+// ---- theme (brand/v2/theme.js sets <html data-theme>; light is the default since brand v2) ----
 const ccThemeNow = () =>
   (window.ccTheme ? ccTheme.get() : document.documentElement.dataset.theme) === 'light' ? 'light' : 'dark';
 // a css custom property as currently themed — read at use, never cached
@@ -27,6 +27,10 @@ document.addEventListener('cc:theme', e => {
   map.invalidateSize();
   // the selected-station ring is drawn in --text, which just changed
   applyStyles();
+  // the banner names the variable in an ink bannerInk() picks for the theme
+  // it was drawn in, so draw it again (a pale dataset colour chosen in dark
+  // stayed at 1.97:1 on the light banner until the variable was picked again)
+  if (selectedVar) highlight(selectedVar);
 });
 
 // dataset display metadata: label + color + realm (env = cool, bio = warm)
@@ -403,7 +407,6 @@ const RAW_NAME_LABELS = {
   'chl_max': 'Chlorophyll-a Maximum',
   'chl_max_depth': 'Chlorophyll-a Maximum Depth',
   'mld_sigma_theta_002': 'Mixed-Layer Depth (CalCOFI)',
-  'mld_sigma_theta_003': 'Mixed-Layer Depth (retired)',
   'mld_sigma_theta_0125': 'Mixed-Layer Depth (Levitus)',
   'mld_temperature_02': 'Mixed-Layer Depth (temperature)',
   'spiciness0': 'Spiciness',
@@ -566,7 +569,9 @@ function groupCommonName(v) {
 function isEdnaTaxon(v) {
   return v.variable_type === 'taxon' && categoryOf(v) === 'Genomics & eDNA';
 }
-const EDNA_TAG = '<span class="edna-tag">eDNA</span>';
+// the space is part of the tag, so the text reads "Bottlenose Dolphin eDNA" when
+// copied or read aloud; .edna-tag carries no margin of its own
+const EDNA_TAG = ' <span class="edna-tag">eDNA</span>';
 const stripEdnaTag = html => (html || '').replace(EDNA_TAG, '');
 function taxonLabel(v) {
   if (v.variable_type !== 'taxon') return displayLabel(v);
@@ -1121,6 +1126,10 @@ loadDataVersion().then(() => Promise.all([
   fetch(dataUrl('cruises.json')).then(r => r.ok ? r.json() : []).catch(() => [])
 ])).then(([st, va, dm, tc, bc, bathy, dsMetaRows, rg, crz]) => {
   STATIONS = st; VARS = va;
+  // a measurement type the registry marks RETIRED (its description says so, e.g.
+  // mld_sigma_theta_003 on v2026.12.08: no rows in the release) is not listed:
+  // it has no stations of its own and would light up its whole dataset
+  VARS = VARS.filter(v => !/^RETIRED\b/.test(v.description || ''));
   // Regions are indexed exactly like taxon_coverage: `dataset_key::aphia_id`,
   // because a pooled dataset's variables are taxa and variables.json keys them
   // by aphia_id. Keeping the two indexes the same shape is what lets
@@ -1452,7 +1461,7 @@ function yearWindowIsFull(v) {
   return !span || (yearRange[0] <= span[0] && yearRange[1] >= span[1]);
 }
 // What the region card shows, per region: in how many of the region's samples
-// cells were counted (n of N), and the mean cells/L over ALL of its samples,
+// cells were counted (n of N), and the mean cells/100 mL over ALL of its samples,
 // zeros included — the region's average, not the average when present.
 // Replaces the bare row count (e.g. "105" for Actinocyclus in Alley, which was
 // the number of sample rows including every zero; cells were counted in 1).
@@ -1577,8 +1586,9 @@ const PHYTO_DATAZOO = 'https://oceaninformatics.ucsd.edu/datazoo/catalogs/ccelte
 // the package the three metadata tables come from, as calcofi.io's dataset page links it
 const PHYTO_EDI = 'https://portal.edirepository.org/nis/mapbrowse?packageid=knb-lter-cce.254.4';
 const phytoSourceLine = () => `<p class="phyto-meta-source">Source: <a href="${PHYTO_EDI}" target="_blank" rel="noopener">EDI knb-lter-cce.254.4 ↗</a>, E. Venrick's definitions workbook</p>`;
-// true = no page of its own for a single species: they leave the lists, and a
-// search for one answers with the community entry. Off until the provider agrees.
+// true = single-species pages are hidden, on the provider's guidance (E. Venrick):
+// species leave the lists and a search for one answers with the community entry.
+// Set false only if the provider agrees to per-species pages.
 const HIDE_PHYTO_SPECIES = true;
 const isPhytoCommunityVar = v => !!v && v.dataset_key === PHYTO_DK
   && v.variable_type === 'taxon_group' && v.taxon_group === PHYTO_COMMUNITY;
@@ -1699,8 +1709,11 @@ function phytoSpeciesHit(q) {
   if (!HIDE_PHYTO_SPECIES || !text) return null;
   const byName = VARS.find(v => v.dataset_key === PHYTO_DK && v.variable_type === 'taxon' && varMatch(v, q));
   if (byName) return resolvedPlainLabel(byName);
-  const byGroup = text.length > 2 && Object.values(GROUP_TOTAL_LABEL).find(l => l.toLowerCase().includes(text));
-  if (byGroup) return byGroup.replace(/^Total (.)/, (_, c) => c.toUpperCase());
+  // a group by the start of its own name ("diat" finds Diatoms), not by any run
+  // of letters in the label: "total" matched all five "Total …" labels
+  const groupName = l => l.replace(/^Total /, '');
+  const byGroup = text.length > 2 && Object.values(GROUP_TOTAL_LABEL).find(l => groupName(l).toLowerCase().startsWith(text));
+  if (byGroup) return groupName(byGroup).replace(/^./, c => c.toUpperCase());
   const byCode = VENRICK && VENRICK.species.find(row => String(row[0]) === text);
   return byCode ? byCode[2] : null;
 }
@@ -2955,8 +2968,10 @@ const CATEGORY_ORDER = ['Physical Oceanography', 'Nutrients & Chemistry', 'Produ
   // By Category (1,885 vs 1,904 variables; Betty, 2026-10-22). Order and icon
   // follow workflows' metadata/category.csv (order 13, icon cat-genomics).
   'Genomics & eDNA'];
-// the brand's category glyphs (calcofi.io/brand/v2/icons.css masks, ids from metadata/category.csv) — the same
-// set the explorer draws, so the two apps match; was one emoji per category, which rendered differently per OS
+// the brand's category glyphs (calcofi.io/brand/v2/icons.css masks, ids from metadata/category.csv), the set
+// the Explorer draws from; was one emoji per category, which rendered differently per OS. The categories
+// are not the Explorer's one for one: it and category.csv keep "Seabirds & Marine Mammals" as one category
+// (cat-birds-mammals), listed here as Seabirds and Marine Mammals (cat-whale) since 2026-12-09
 const CATEGORY_ICON = {
   'Physical Oceanography': 'cat-physical',
   'Nutrients & Chemistry': 'cat-nutrients',
@@ -3134,8 +3149,6 @@ const PARAMETER_FAMILIES = [
         method: 'Sigma-theta increase of 0.125 kg/m3 from 10 m (Levitus 1982)' },
       { type: 'single', dataset_key: 'calcofi_ctd-derived', match: 'mld_temperature_02', label: 'Mixed-Layer Depth (temperature)', short: 'Temperature',
         method: 'Temperature departure of 0.2 degC from 10 m (de Boyer Montegut et al. 2004)' },
-      { type: 'single', dataset_key: 'calcofi_ctd-derived', match: 'mld_sigma_theta_003', label: 'Mixed-Layer Depth (retired)', short: 'Retired',
-        method: 'RETIRED: sigma-theta increase of 0.03 kg/m3 from 10 m (de Boyer Montegut et al. 2004)' },
     ],
   },
   {
@@ -3740,11 +3753,10 @@ function renderVarList(groupKey, vars) {
         ${desc ? `<span class="inventory-family-method">${desc}</span>` : ''}
       </div>`;
   };
-  // A-Z jump nav for any subgroup long enough to actually need it (127
-  // Seabirds & Marine Mammals scrolls fine without one; 709 Ichthyoplankton
-  // species doesn't). Greyed-out letters have zero entries — kept visible
-  // rather than removed, so the row's layout stays stable rather than
-  // shifting around as data changes.
+  // A-Z jump nav for any subgroup of 150 rows or more (`hasNav` below: the 101
+  // Seabirds scroll fine without one; 709 Ichthyoplankton species don't).
+  // Greyed-out letters have zero entries — kept visible rather than removed,
+  // so the row's layout stays stable rather than shifting around as data changes.
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const letterOf = v => { const l = sortNameFor(v)[0]; return /[A-Za-z]/.test(l) ? l.toUpperCase() : '#'; };
   // One button that opens a small grid of letters (Betty, 2026-12-09: the
@@ -3922,11 +3934,11 @@ function renderInventoryPanel() {
 // Light sits on Voyager's pale-blue water, where the dark theme's sky-blue dots
 // and pale-yellow outlines faded into the sea (Betty, 2026-09-28), so it uses the
 // Hexagon Explorer's deep blue with a white rim; a highlighted station is a deep
-// gold (the dark theme's #ffd84d washed out on pale water) with a thin dark-amber
+// gold (the dark theme's #ffd84d washed out on pale water) with a dark-amber
 // rim and a faint glow (.mk-hi in styles.css), so it stands out the way the
-// yellow does on the dark ocean. The rim is thin
-// and partly see-through (Betty: "more subtle") — just enough to keep
-// neighbouring dots apart where the grid is tight.
+// yellow does on the dark ocean. The rim was thin and partly see-through
+// (Betty: "more subtle"); the gold itself is 1.12:1 against the water, so the
+// rim is what marks the station and it is solid, 2 px (see hiOp below).
 const MAP_INK = {
   dark: {
     stroke: '#cfd8e3', fill: '#4dabf7', fillOp: 0.72, noStroke: '#5a626b', noFill: '#3a3f44',
@@ -3945,7 +3957,10 @@ const MAP_INK = {
     // marigold #ffb000 (was #f2a900): brighter, nearer dark mode's glow, chosen
     // over amber, mustard and a navy-rimmed gold from mockups (Betty, 2026-10-22)
     dimFillOp: 0, dimOp: 0.45, dimStroke: '#5a6675', hiStroke: '#7a4300', hiFill: '#ffb000', weight: 2, op: 1,
-    hiWeight: 1.5, hiOp: 0.85, absentOp: 0.3,
+    // contrast against Voyager's water (#b0d0d6), which a map mark needs 3:1 of:
+    // the ring of a station without the selected item was 1.39 at opacity 0.3
+    // and is 3.57 solid; the highlight's rim was 3.81 at 0.85 and is 4.88 solid
+    hiWeight: 2, hiOp: 1, absentOp: 1,
     // pooled regions on pale water (Betty, 2026-09-28: "looks bad in white mode"):
     // the dark theme's pale-yellow fill turned lime and its dark-grey "no data"
     // fill read as a smudge. Gold with a dark-amber edge for a region with data;
@@ -3976,8 +3991,10 @@ function baseStyle(s, dim = false) {
     opacity: dim ? k.dimOp : k.op
   };
 }
-// A station without the selected item steps back: a small, faint ring, so the
-// highlighted stations are what you see (Betty, 2026-12-09).
+// A station without the selected item steps back: a small empty ring, so the
+// highlighted stations are what you see (Betty, 2026-12-09). Faint in dark;
+// in light a solid thin grey line, which is what keeps it visible on the water
+// (absentOp in MAP_INK).
 function absentStyle(s) {
   return { ...baseStyle(s, true), radius: 3, opacity: mapInk().absentOp };
 }
@@ -5273,7 +5290,7 @@ function variableEyebrowHtml(v) {
   return v.variable_type === 'taxon' && v.rank ? `<div class="vd-eyebrow">${v.rank}</div>` : '';
 }
 function variableTitleHtml(label, v) {
-  return `${label}${v.units ? `<span class="vd-unit">${v.units}</span>` : ''}`;
+  return `${label}${v.units ? ` <span class="vd-unit">${v.units}</span>` : ''}`;
 }
 // Source column definitions for taxa the release has no description for,
 // keyed dataset_key::name. Picoplankton: the CCE-LTER dataset's attribute
@@ -5470,7 +5487,7 @@ function showVariablePanel(v) {
        </div>
        ${pooledInfoLinksHtml(v)}`
     : `<p class="vd-hint">${v.variable_type === 'taxon'
-         ? 'Click a highlighted station to see the years it was recorded there.'
+         ? `Click a highlighted station to see the years it was ${isEdnaTaxon(v) ? 'detected' : 'recorded'} there.`
          : isAllTaxaVar(v)
            ? `Click a highlighted station to see the years ${datasetLabelFor(v)} sampled there.`
            : 'Click a highlighted station to see the years it was sampled there.'}</p>`;

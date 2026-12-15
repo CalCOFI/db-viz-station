@@ -52,9 +52,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CalCOFI Station Explorer</title>
 
-  <!-- calcofi.io brand (v1) — paste verbatim into <head>, BEFORE any stylesheet.
-       The inline script must be inline: it sets the theme before first paint so
-       there is no flash of the wrong colour. theme.js then takes over. -->
+  <!-- calcofi.io brand (v2): the block below, from the favicons through theme.js,
+       is calcofi.io/brand/v2/head.html verbatim, placed BEFORE any stylesheet; the
+       cc-scale meta above it marks this page as an app. The inline script must be
+       inline: it sets the theme before first paint so there is no flash of the
+       wrong colour. theme.js then takes over. Light is the default
+       (CalCOFI.github.io scripts/check_brand.py checks it weekly); do not edit
+       the block here, re-paste it. -->
   <meta name="cc-scale" content="app">
   <link rel="icon" type="image/x-icon" href="https://calcofi.io/brand/v2/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="https://calcofi.io/brand/v2/favicon-32x32.png">
@@ -62,15 +66,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://calcofi.io/brand/v2/apple-touch-icon.png">
   <link rel="preload" href="https://calcofi.io/brand/v2/fonts/SourceSans3-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://calcofi.io/brand/v2/fonts/Teko-VF.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function(){var d=document.documentElement,m=/[?&]theme=(dark|light)\b/.exec(location.search),k=/(?:^|;\s*)cc_theme_src=user\b/.test(document.cookie),c=k&&/(?:^|;\s*)cc_theme=(dark|light)\b/.exec(document.cookie),s=null;try{if(localStorage.getItem("cc_theme_src")==="user")s=localStorage.getItem("cc_theme")}catch(e){}var t=(m&&m[1])||(c&&c[1])||(s==="dark"||s==="light"?s:null)||"dark";window.stationTheme=t;d.dataset.theme=t;d.setAttribute("data-bs-theme",t);d.setAttribute("data-md-color-scheme",t==="dark"?"slate":"default");d.style.colorScheme=t;var sc=document.querySelector('meta[name="cc-scale"]');if(sc&&sc.content)d.setAttribute("data-cc-scale",sc.content)})();</script>
+  <script>(function(){var d=document.documentElement,m=/[?&]theme=(dark|light)\b/.exec(location.search),k=/(?:^|;\s*)cc_theme_src=user\b/.test(document.cookie),c=k&&/(?:^|;\s*)cc_theme=(dark|light)\b/.exec(document.cookie),s=null;try{if(localStorage.getItem("cc_theme_src")==="user")s=localStorage.getItem("cc_theme")}catch(e){}var t=(m&&m[1])||(c&&c[1])||(s==="dark"||s==="light"?s:null)||"light";d.dataset.theme=t;d.setAttribute("data-bs-theme",t);d.setAttribute("data-md-color-scheme",t==="dark"?"slate":"default");d.style.colorScheme=t;var sc=document.querySelector('meta[name="cc-scale"]');if(sc&&sc.content)d.setAttribute("data-cc-scale",sc.content)})();</script>
   <link rel="stylesheet" href="https://calcofi.io/brand/v2/fonts.css">
   <link rel="stylesheet" href="https://calcofi.io/brand/v2/theme.css">
   <script defer src="https://calcofi.io/brand/v2/theme.js"></script>
-  <!-- Station Explorer opens dark (2026-12-09). theme.js falls back to light, so
-       this runs after it and restores the theme chosen above: the visitor's own
-       saved choice if they made one, else dark. Nothing is saved here, so the
-       other calcofi.io sites keep their default. -->
-  <script type="module">const d=document.documentElement,t=window.stationTheme;d.dataset.theme=t;d.setAttribute("data-bs-theme",t);d.setAttribute("data-md-color-scheme",t==="dark"?"slate":"default");d.style.colorScheme=t;</script>
   <link rel="stylesheet" href="https://calcofi.io/brand/v2/icons.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">

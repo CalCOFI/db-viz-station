@@ -206,10 +206,10 @@ marker position. Data never follows the marker: it is keyed by `grid_key` /
 `Math.round()`: the SCCOOS one-cell lines (93.4, 86.8) round onto 93.3 and 86.7.
 
 **`public/data/*.json` has one writer: `refresh.yml`.** Never commit a regenerated copy
-from a laptop to land a build-script change. A PR whose build scripts add a key the
-committed json lacks lists it in `check_data_contract.py`'s all-or-none `PENDING` table
-(deleted 2026-10-04, db-viz-station#21; back for `taxon_key`, db-viz-station#25); delete
-the table once a refresh has regenerated the files, so the contract is unconditional again. Verify a
+from a laptop to land a build-script change. The data contract is unconditional: a PR whose build
+scripts add a key the committed json lacks brings back `check_data_contract.py`'s all-or-none
+`PENDING` table from git history (as db-viz-station#25 did for `taxon_key`) and deletes it once a
+refresh has regenerated the files. Verify a
 script change by building into a scratch copy of the repo (`resolve_release.py`, then
 `duckdb -c ".read build/build_vars.sql"`) and diffing, never in `public/data/`.
 

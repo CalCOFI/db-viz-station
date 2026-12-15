@@ -2968,10 +2968,11 @@ const CATEGORY_ORDER = ['Physical Oceanography', 'Nutrients & Chemistry', 'Produ
   // By Category (1,885 vs 1,904 variables; Betty, 2026-10-22). Order and icon
   // follow workflows' metadata/category.csv (order 13, icon cat-genomics).
   'Genomics & eDNA'];
-// the brand's category glyphs (calcofi.io/brand/v2/icons.css masks, ids from metadata/category.csv), the set
-// the Explorer draws from; was one emoji per category, which rendered differently per OS. The categories
-// are not the Explorer's one for one: it and category.csv keep "Seabirds & Marine Mammals" as one category
-// (cat-birds-mammals), listed here as Seabirds and Marine Mammals (cat-whale) since 2026-12-09
+// the brand's category glyphs (calcofi.io/brand/v2/icons.css masks, ids from metadata/category.csv) — the same
+// set the Explorer draws, so the two apps match; was one emoji per category, which rendered differently per OS.
+// category.csv keeps "Seabirds & Marine Mammals" as one category (cat-birds-mammals); both apps list it as
+// Seabirds and Marine Mammals (cat-whale): the Explorer by the taxon's class (explore src/categories.ts,
+// 2026-11-29), this app by genus lists since 2026-12-09 (birdMammalGroup; see db-viz-station#30)
 const CATEGORY_ICON = {
   'Physical Oceanography': 'cat-physical',
   'Nutrients & Chemistry': 'cat-nutrients',

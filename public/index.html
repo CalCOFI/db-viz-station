@@ -52,9 +52,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CalCOFI Station Explorer</title>
 
-  <!-- calcofi.io brand (v1) — paste verbatim into <head>, BEFORE any stylesheet.
-       The inline script must be inline: it sets the theme before first paint so
-       there is no flash of the wrong colour. theme.js then takes over. -->
+  <!-- calcofi.io brand (v2): the block below, from the favicons through theme.js,
+       is calcofi.io/brand/v2/head.html verbatim, placed BEFORE any stylesheet; the
+       cc-scale meta above it marks this page as an app. The inline script must be
+       inline: it sets the theme before first paint so there is no flash of the
+       wrong colour. theme.js then takes over. Light is the default
+       (CalCOFI.github.io scripts/check_brand.py checks it weekly); do not edit
+       the block here, re-paste it. -->
   <meta name="cc-scale" content="app">
   <link rel="icon" type="image/x-icon" href="https://calcofi.io/brand/v2/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="https://calcofi.io/brand/v2/favicon-32x32.png">
@@ -70,7 +74,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />

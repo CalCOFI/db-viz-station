@@ -116,27 +116,13 @@ EITHER_KEY = {
     "taxon_coverage.json.gz": ("aphia_id", "taxon_key"),
 }
 
-# Keys the build scripts emit but the COMMITTED json does not carry yet.
-# public/data/*.json is CI-owned: refresh.yml is its only writer, so a PR that
-# changes a build script cannot ship the regenerated file. The contract above is
-# the full shape app.js indexes on; this table is the part of it the committed
-# files catch up to at the next refresh. All-or-none per file: while EVERY
-# pending key of a file is absent the check notes it (app.js degrades: a taxon
-# with no WoRMS id is not listed, or shows its dataset's whole coverage); a
-# file carrying SOME of them is half-built and fails.
-#
-# This is the table deleted 2026-10-04 (db-viz-station#21), brought back from
-# git history for `taxon_key` (db-viz-station#25: taxa with no WoRMS id). The
-# committed files were built on v2026.12.08 before the column existed. Once a
-# refresh.yml run has regenerated the three files, delete both tables again and
-# the contract is unconditional.
-PENDING = {
-    "variables.json": {"taxon_key"},
-    "taxon_coverage.json.gz": {"taxon_key"},
-}
-PENDING_NESTED = {
-    ("regions.json", "taxa"): {"taxon_key"},
-}
+# There is no PENDING table: it lets the committed files lack a key a PR's build
+# scripts add until refresh.yml regenerates them. It was deleted 2026-10-04
+# (db-viz-station#21), came back for `taxon_key` (db-viz-station#25) and was
+# deleted again 2026-12-15 once that refresh had run, so the contract is
+# unconditional. If a PR adds a key the committed json cannot carry until the
+# next refresh, reintroduce the all-or-none pattern from git history rather than
+# loosening a key, and delete it after the refresh.
 
 # Cross-file referential checks: a key in one file that must resolve in another.
 # Catches the drift that column presence alone cannot — e.g. a coverage file
@@ -175,13 +161,6 @@ def main():
         loaded[name] = rows
         present = set(rows[0].keys())
         missing = spec["keys"] - present
-        pend = PENDING.get(name, set())
-        if pend and pend <= missing:
-            notes.append(
-                f"{name}: committed before {sorted(pend)} were built; the next "
-                f"refresh.yml run regenerates it (PENDING)"
-            )
-            missing -= pend
         if missing:
             errors.append(
                 f"{name}: missing {sorted(missing)} — present: {sorted(present)}"
@@ -206,14 +185,6 @@ def main():
             continue
         for col, keys in specs:
             entries = [e for r in rows for e in (r.get(col) or [])]
-            pend = PENDING_NESTED.get((name, col), set())
-            if entries and pend and not (pend & set(entries[0].keys())):
-                # all-or-none, as above: the file still awaits its regeneration
-                notes.append(
-                    f"{name}.{col}[]: committed before {sorted(pend)} were built; "
-                    f"the next refresh.yml run regenerates it (PENDING)"
-                )
-                keys = keys - pend
             if not entries:
                 # an empty nested array is legitimate (a region with no data yet),
                 # but ALL of them empty means the join in the build script found
